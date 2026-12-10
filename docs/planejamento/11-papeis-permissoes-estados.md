@@ -168,3 +168,16 @@ Regra: a versão em revisão nunca substitui a vigente antes da aprovação fina
 3. Os demais itens propostos em 18/11 ficam como recomendado: sem tratador, o aviso de «última ação encerrada» vai aos Gestores do SGI; a data da eficácia pode ser remarcada com justificativa; limites de 30 a 365 dias fixos; aviso «RNC encerrada» a quem registrou e ao gestor da área, só no sino; no novo ciclo, a causa raiz anterior continua como ponto de partida.
 4. **[Proposta do Claude]** O sistema ainda não tem «unidade»; por ora «unidade» = área da RNC. Quando o cadastro de unidades existir, a regra passa a valer por unidade.
 5. **[Proposta do Claude, aplicada]** Leitura do §3.2 «Avaliar eficácia: Qualidade ✓ (com permissão de tratar)» à luz do §9.2: Qualidade e Diretoria avaliam a eficácia **a partir da data programada** mesmo sem ser o tratador; **antes** da data, só os autorizados (§9.1) ou quem tiver pedido de antecipação aprovado. Se o Eric preferir restringir ao tratador, é um ajuste pequeno.
+
+## 10. Decisões de 10/12/2026 [Decidido]
+
+1. Segue o Vigen-novo com a stack atual (Prisma, login por código, chave composta por empresa, CSS Modules).
+2. Códigos: RNC-0001, AC-0001; os tipos novos seguem o padrão OBS-0001 e OM-0001, cada um com numeração própria.
+3. Eficácia continua de 30 a 365 dias.
+4. **Rascunho:** passa a existir antes de «Registrada». Fica só no perfil de quem criou: ninguém mais vê (nem Gestor do SGI), não gera aviso e não gasta número; o código nasce na emissão.
+5. Confidencialidade em 3 níveis e tratador continuam como estão.
+6. **Observação (OBS) e Oportunidade de melhoria (OM):** sem análise de causa e sem eficácia; podem ter ações, marcadas como «melhoria»; encerram quando as ações terminam.
+7. **Causa raiz:** 5 porquês estruturados, com texto livre como alternativa.
+8. **Limites de texto:** descrição até 1.000 caracteres; análise crítica até 1.000.
+9. **E-mail diário por responsável:** ações vencidas e as que vencem nos próximos 3 dias, só com código, prazo e link. **[Proposta do Claude]** substitui os avisos individuais de prazo (5 dias úteis e vencida) para não duplicar; os avisos de evento continuam.
+10. Ordem: rascunho → OBS/OM → 5 porquês → e-mail diário.
