@@ -181,3 +181,14 @@ Regra: a versão em revisão nunca substitui a vigente antes da aprovação fina
 8. **Limites de texto:** descrição até 1.000 caracteres; análise crítica até 1.000.
 9. **E-mail diário por responsável:** ações vencidas e as que vencem nos próximos 3 dias, só com código, prazo e link. **[Proposta do Claude]** substitui os avisos individuais de prazo (5 dias úteis e vencida) para não duplicar; os avisos de evento continuam.
 10. Ordem: rascunho → OBS/OM → 5 porquês → e-mail diário.
+
+## 11. Decisões de 11/12/2026 sobre Documentos [Decidido]
+
+1. Num nível de aprovação com várias pessoas, todas precisam aprovar.
+2. Sem ninguém da Qualidade ativo, a solicitação de documento avisa o Gestor do SGI.
+3. Quem elaborou a revisão não pode ser revisor nem aprovador dela.
+4. O aprovador deixa de ver o documento em tramitação depois de decidir; volta a ver quando ele é publicado.
+5. Quando a última aprovação termina, a Qualidade (ou o Gestor do SGI, se não houver Qualidade) é avisada de que falta publicar.
+6. Tipos e máscara do código: Administrador, Gestor do SGI e Qualidade (e Diretoria, que edita como a Qualidade).
+7. Documento externo é cadastrado só pela Qualidade, sem solicitação.
+8. Obsoletos e cancelados: Qualidade, Gestor do SGI e Diretoria.
