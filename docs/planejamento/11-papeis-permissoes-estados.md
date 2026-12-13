@@ -192,3 +192,4 @@ Regra: a versão em revisão nunca substitui a vigente antes da aprovação fina
 6. Tipos e máscara do código: Administrador, Gestor do SGI e Qualidade (e Diretoria, que edita como a Qualidade).
 7. Documento externo é cadastrado só pela Qualidade, sem solicitação.
 8. Obsoletos e cancelados: Qualidade, Gestor do SGI e Diretoria.
+9. **Confirmado em 13/12:** no último nível de aprovação, se quem elaborou for o único elegível, ele aprova e o histórico registra «sem segregação» (mesma lógica do §5.2).
