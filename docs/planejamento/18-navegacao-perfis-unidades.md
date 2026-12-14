@@ -112,8 +112,8 @@ Cada fatia passa por revisão de segurança e por testes em banco novo antes de 
 - **Apontamentos (aprovado):** pertencem à RNC consolidada, não à ação. Cada apontamento tem código, unidade, área, empresa (só em grupos), classificação Maior/Menor e descrição. A ação apenas aponta quais apontamentos trata.
 - **Detalhe da ação:** campos em grade de várias colunas (não uma coluna só), com linha do tempo e a RNC de origem no rodapé.
 - **Causa raiz:** acima do Ishikawa / 5 Porquês, quadro verde "Causa raiz definida" quando houver.
-- **Eficácia por ação (aprovado):** opcional, por ação. Campo "Exige avaliação de eficácia" definido no cadastro da ação e alterável depois, somente pelo gestor da NC. Toda mudança vai para o Histórico com motivo. Padrões propostos (aguardando confirmação):
+- **Eficácia por ação (aprovado):** opcional, por ação. Campo "Exige avaliação de eficácia" definido no cadastro da ação e alterável depois, somente pelo gestor da NC. Toda mudança vai para o Histórico com motivo. Regras (aprovadas):
   - ligar depois da ação concluída cria a pendência de avaliação para o gestor;
   - desligar depois de avaliada não apaga a avaliação feita;
   - a verificação de eficácia da RNC só libera quando as ações que exigem avaliação estiverem avaliadas;
-  - "gestor da NC" = o responsável pelo tratamento da RNC.
+- **Quem altera "Exige avaliação de eficácia":** quem tem concessão de nível Gestor no módulo NC (definido no perfil do usuário, dentro do escopo de unidades dele) e o Gestor do SGI. O tratador da NC também pode, se o administrador permitir: configuração da empresa "Tratador pode dispensar avaliação de eficácia da ação" (sim/não).
