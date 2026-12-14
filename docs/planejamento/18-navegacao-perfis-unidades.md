@@ -109,6 +109,11 @@ Cada fatia passa por revisão de segurança e por testes em banco novo antes de 
 - **Painel do módulo NC (aprovado):** indicadores Em aberto, Sem análise de causa, Ações vencidas, Eficácia a verificar, Reincidentes, Tempo médio para encerrar; gráficos Abertas × encerradas por mês, Status geral, Status por empresa (só em grupos), por unidade e por área; tabela Mais antigas em aberto (com reincidência); coluna Minhas pendências no módulo. Figma: nó do painel v3 na página Telas desktop.
 - **Menu do módulo fixo na tela (aprovado):** `position: fixed`, centralizado na vertical (top 50%), acompanha a rolagem e fica sempre no meio da lateral esquerda. Em telas baixas (ex.: notebook 768px), se os itens não couberem, o menu rola por dentro (max-height com margem de 16px), sem sair da tela. O conteúdo da página reserva 64px à esquerda para não ficar por baixo do menu encolhido.
 - **Ações da NC (aprovado, substitui 5W2H):** campos Descrição da ação, Responsável, Prazo, Prazo reprogramado, Data de conclusão, Evidência objetiva (texto + anexo opcional), Observação, Tipo de ação (Correção / Corretiva — exige a causa que trata / Preventiva) e Apontamentos tratados.
-- **Apontamentos (proposta, aguardando confirmação):** pertencem à RNC consolidada, não à ação. Cada apontamento tem código, unidade, área, empresa (só em grupos), classificação Maior/Menor e descrição. A ação apenas aponta quais apontamentos trata.
+- **Apontamentos (aprovado):** pertencem à RNC consolidada, não à ação. Cada apontamento tem código, unidade, área, empresa (só em grupos), classificação Maior/Menor e descrição. A ação apenas aponta quais apontamentos trata.
 - **Detalhe da ação:** campos em grade de várias colunas (não uma coluna só), com linha do tempo e a RNC de origem no rodapé.
 - **Causa raiz:** acima do Ishikawa / 5 Porquês, quadro verde "Causa raiz definida" quando houver.
+- **Eficácia por ação (aprovado):** opcional, por ação. Campo "Exige avaliação de eficácia" definido no cadastro da ação e alterável depois, somente pelo gestor da NC. Toda mudança vai para o Histórico com motivo. Padrões propostos (aguardando confirmação):
+  - ligar depois da ação concluída cria a pendência de avaliação para o gestor;
+  - desligar depois de avaliada não apaga a avaliação feita;
+  - a verificação de eficácia da RNC só libera quando as ações que exigem avaliação estiverem avaliadas;
+  - "gestor da NC" = o responsável pelo tratamento da RNC.
