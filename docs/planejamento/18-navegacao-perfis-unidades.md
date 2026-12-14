@@ -103,3 +103,5 @@ Cada fatia passa por revisão de segurança e por testes em banco novo antes de 
   - Expandido (248px): abre por cima do conteúdo, sem empurrar a tela. Abre ao passar o mouse, ao receber foco pelo teclado (Tab) e ao tocar (celular/tablet). Volta a encolher ao clicar num item.
 - **Barra superior:** dentro de um módulo, mostra o botão de troca de módulo (grade). No Início, não mostra.
 - Referência no Figma: página "Telas desktop", nó 147:3599 (tela RNC — Lista com menu encolhido, menu encolhido e menu expandido).
+- **Menu encolhido:** ponto azul indica pendências, sem número (aprovado).
+- **Ações:** "Ações das NC" fica dentro do módulo de Não conformidades. O Plano de Ação geral continua, com filtro de origem. Em Configurações, o administrador define quais origens o Plano de Ação mostra por padrão (ex.: gestão de mudanças, perigos e riscos, ameaças e oportunidades), podendo deixar as de NC fora. Uma ação vencida sempre aparece em "Minhas pendências" do Início, qualquer que seja a origem.
