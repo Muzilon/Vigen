@@ -117,3 +117,6 @@ Cada fatia passa por revisão de segurança e por testes em banco novo antes de 
   - desligar depois de avaliada não apaga a avaliação feita;
   - a verificação de eficácia da RNC só libera quando as ações que exigem avaliação estiverem avaliadas;
 - **Quem altera "Exige avaliação de eficácia":** quem tem concessão de nível Gestor no módulo NC (definido no perfil do usuário, dentro do escopo de unidades dele) e o Gestor do SGI. O tratador da NC também pode, se o administrador permitir: configuração da empresa "Tratador pode dispensar avaliação de eficácia da ação" (sim/não).
+- **Unidades afetadas (removido):** o campo sai da RNC. NC de uma unidade fica nessa unidade; NC de mais de uma unidade vai para o Corporativo com um apontamento por unidade. As unidades afetadas passam a ser as unidades dos apontamentos.
+- **Ação reprogramada:** no quadro, fica na coluna Em andamento com a etiqueta "Reprogramada" e a nova data. "Atrasada" é calculada pelo prazo vigente; não dá para arrastar para lá nem tirar de lá.
+- **Mockups do módulo NC encerrados (14/12/2026).** Verificação de eficácia e Cancelamentos serão feitos direto na implementação.
