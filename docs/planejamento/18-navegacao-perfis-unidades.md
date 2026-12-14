@@ -94,3 +94,12 @@ Exemplos:
 6. Tela de administração dos perfis, com «Perfil + exceções» e exportação para a ISO 5.3.
 
 Cada fatia passa por revisão de segurança e por testes em banco novo antes de ir ao ar.
+
+## Decisões de design aprovadas (14/12/2026)
+
+- **Ícones:** estilo único em todo o sistema: contorno (stroke) 1,75px, pontas e junções arredondadas, grade 24×24, sem preenchimento (estilo Lucide). Vale para todo ícone novo ou existente, inclusive sino, engrenagem e troca de módulo da barra superior.
+- **Menu do módulo:** flutuante, centralizado na vertical à esquerda, cantos direitos arredondados (16px).
+  - Encolhido (64px): sigla do módulo, um ícone por item e um ponto azul onde há pendências.
+  - Expandido (248px): abre por cima do conteúdo, sem empurrar a tela. Abre ao passar o mouse, ao receber foco pelo teclado (Tab) e ao tocar (celular/tablet). Volta a encolher ao clicar num item.
+- **Barra superior:** dentro de um módulo, mostra o botão de troca de módulo (grade). No Início, não mostra.
+- Referência no Figma: página "Telas desktop", nó 147:3599 (tela RNC — Lista com menu encolhido, menu encolhido e menu expandido).
