@@ -81,6 +81,16 @@ Exemplos:
    - Envolvidos são o autor, o tratador, os responsáveis de ação, o Gestor do escopo e quem recebeu atribuição.
    - A configuração da empresa define o padrão. O sigilo de cada RNC (Restrita ou Confidencial) só pode **restringir mais**, nunca abrir.
 
-## 7. Perguntas ainda abertas
+6. **RNC sistêmica, tudo numa RNC só (opção A).** Cada unidade afetada lança as próprias ações dentro da RNC corporativa. A causa raiz e a eficácia são únicas. Cada ação registra a unidade onde é executada.
+7. **Confirmado:** a configuração «todos do escopo» nunca abre RNC Restrita ou Confidencial.
 
-- Unidade afetada que não aceitou o desvio sistêmico: ela trata a própria parte com ações próprias dentro da mesma RNC, ou cada unidade tem a sua RNC ligada à corporativa?
+## 7. Fatias de implantação (proposta)
+
+1. Criar a estrutura Unidade, com o Corporativo e com áreas dentro das unidades. A migração move os dados de hoje para a unidade corporativa.
+2. Criar concessões (módulo, nível, escopo), atribuições, perfis prontos e exceções. Os papéis atuais são migrados para perfis equivalentes, com escopo Corporativo.
+3. Reescrever a visibilidade e as permissões de RNC e do Plano de Ação: unidade dona, unidades afetadas, aviso de desvio sistêmico e configuração «todos ou só envolvidos».
+4. Reescrever a visibilidade e as permissões de Documentos, com o documento corporativo valendo para todas as unidades.
+5. Navegação nova: barra superior, Início com os módulos e a fila de pendências, e lateral por módulo.
+6. Tela de administração dos perfis, com «Perfil + exceções» e exportação para a ISO 5.3.
+
+Cada fatia passa por revisão de segurança e por testes em banco novo antes de ir ao ar.
