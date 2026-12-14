@@ -65,9 +65,22 @@ Exemplos:
 - Estimativa: uma a duas semanas, com revisão de segurança pesada.
 - Exige uma migração de dados: cada papel atual vira um perfil pronto equivalente, com escopo Corporativo.
 
-## 6. Perguntas abertas
+## 6. Decisões do Eric (14/12/2026)
 
-1. O Corporativo é uma unidade com áreas próprias (por exemplo, «Qualidade Corporativa»), ou fica acima das unidades, sem áreas?
-2. Um documento do Corporativo vale para todas as unidades por padrão, enquanto o documento de uma unidade vale só para ela?
-3. Uma RNC pertence a uma unidade só, ou pode envolver mais de uma?
-4. A mesma pessoa pode ter níveis diferentes conforme a unidade? Exemplo: Gestor de RNC na unidade A e Usuário na unidade B. O modelo permite; a pergunta é se é desejado.
+1. **O Corporativo é uma unidade, com áreas próprias.** Ele é marcado como «corporativa». Existe exatamente uma unidade corporativa por empresa.
+2. **Documento do Corporativo vale para todas as unidades, por padrão.** Documento de uma unidade vale só para ela. O público do documento (doc 5b) passa a considerar a unidade.
+3. **RNC em mais de uma unidade: desvio sistêmico.**
+   - Toda RNC tem **uma unidade dona** e uma lista de **unidades afetadas**.
+   - Quem cadastra e marca mais de uma unidade afetada recebe um aviso: «Isto parece um desvio sistêmico. Registrar no Corporativo?».
+   - Se a pessoa aceita, a dona passa a ser o Corporativo, e as unidades afetadas continuam listadas.
+   - Se recusa, segue como está. É a critério da empresa.
+   - A RNC é visível nas unidades afetadas, sempre respeitando a confidencialidade.
+4. **A mesma pessoa pode ter níveis diferentes em unidades diferentes.**
+5. **Configuração por empresa: quem vê RNC e o plano de ação geral.**
+   - As opções são «todos do escopo» ou «só os envolvidos».
+   - Envolvidos são o autor, o tratador, os responsáveis de ação, o Gestor do escopo e quem recebeu atribuição.
+   - A configuração da empresa define o padrão. O sigilo de cada RNC (Restrita ou Confidencial) só pode **restringir mais**, nunca abrir.
+
+## 7. Perguntas ainda abertas
+
+- Unidade afetada que não aceitou o desvio sistêmico: ela trata a própria parte com ações próprias dentro da mesma RNC, ou cada unidade tem a sua RNC ligada à corporativa?
