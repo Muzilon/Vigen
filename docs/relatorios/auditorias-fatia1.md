@@ -92,3 +92,11 @@ env -u DATABASE_URL CI=1 DATABASE_URL_E2E=postgresql://postgres@localhost:5433/a
 ## Rodada final (bancos novos `aud2_*`/`aud3_teste`)
 
 tsc limpo; ESLint 0 erros; Playwright (`aud2_e2e_teste`, CI=1): 39 passaram, 0 falhas; Vitest: 475/476 em cada rodada completa, com UMA falha diferente a cada vez e em arquivos alheios ao módulo (`avisos`, `demo`, `convites`: concorrência/estado compartilhado do banco de teste); todos passam quando rodados sozinhos, e uma rodada anterior fechou 475/475. Os 23 testes de auditorias passam sempre.
+
+## Correções do QA
+
+- **M1**: `concluirAuditoria` agora exige Gestor da unidade da auditoria no servidor (Gestor do SGI incluído). O auditor Usuário continua iniciando, respondendo e enviando para relatório (`enviarParaRelatorio` não trava nada nem gera constatações, então ficou como estava). O botão/formulário «Concluir auditoria» só aparece para quem `podeGerir`. Testes: auditor recebe «sem permissão» ao concluir, Gestor de outra unidade recebe «não encontrada», status segue EM_RELATORIO; os testes que concluíam como auditor passaram a concluir como Gestor; no e2e a auditora responde, não vê o botão e o Gestor conclui.
+- **B3**: `criarLinhaPrograma` só aceita área ATIVA e da MESMA unidade da linha (antes: qualquer área da empresa). Testado (área de outra unidade e área inativa).
+- **B4**: `criarAuditoria` recusa `programaId` de linha REALIZADA ou CANCELADA e de linha que já tem auditoria vinculada. Testado (cancelada, vinculada, e a linha livre aceita uma única vez).
+- Rodada (bancos novos `aud4_teste`, `aud4_e2e_teste`): tsc limpo; ESLint 0 erros; Vitest 38 arquivos, 477/477; Playwright resultado abaixo.
+- Playwright: 38 passaram e 1 falhou, o mesmo teste antigo de RNC (`rnc.spec.ts:254`, menu lateral; dois `#conteudo` durante a troca do esqueleto de carregamento, problema de tempo, não de Auditorias). Rodado sozinho, passou (flaky, na retry). Todos os 8 testes de Auditorias passaram.
