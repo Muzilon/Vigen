@@ -35,3 +35,11 @@ Alterados: schema, `login.ts`, `usuarios.ts`, `avisos.ts`, `acessos-admin.ts`, `
 - Domínio do Resend (sem ele convites não chegam a pessoas reais). Nada de variáveis/segredos foi mexido; `APP_URL` precisa existir em produção (já é exigida pelos outros avisos).
 - Revisão do `agente-qa-revisao` (autenticação/isolamento).
 - Seção em `docs/06-desenho-modulos.md` não existe neste repositório; não registrada.
+
+## Correções do QA
+
+- M1 (importação): a prévia destaca as linhas com papel Administrador e mostra o aviso no topo («N pessoas serão criadas como Administrador»). A confirmação exige uma caixa específica (`confirmarAdministradores`), conferida no servidor em `confirmarImportacao`. O Histórico `usuarios_importados` grava `administradores: { quantidade, ids }`.
+- M2 (`convites.ts`/`usuarios.ts`): lembrete de 7 dias e limite de 1 h do reenvio contam o ENVIO efetivo (`enviadoEm`). Convite registrado e nunca enviado não gera lembrete (o cron reenvia pendentes) e não bloqueia o reenvio manual, que descarta o pendente para não mandar dois e-mails.
+- B1: o limite de 1 h considera também o lembrete enviado (`CONVITE_LEMBRETE`).
+- B2: a duplicidade na importação compara também o e-mail armazenado normalizado. Sem teste de banco: a restrição `usuario_email_minusculo` já impede gravar e-mail fora do padrão (defesa em profundidade).
+- Testes novos em `tests/convites.db.test.ts` (M1, M2 reenvio, M2 lembrete, B1); testes antigos ajustados para simular `enviadoEm`.
