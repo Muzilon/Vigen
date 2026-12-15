@@ -50,3 +50,15 @@ Novos: `src/servidor/acesso-documentos.ts`, `tests/documentos-fatia4.db.test.ts`
 - Documentos publicados cujo público era «TODOS» agora só alcançam quem lê a unidade; por serem hoje todos do Corporativo-tudo (perfis migrados), nada muda até alguém restringir unidades.
 - Revisão pelo `agente-qa-revisao` recomendada (isolamento e filtros), principalmente `visibilidade-documento.ts` e `acesso-documentos.ts`.
 - Fora do escopo: menu/painel da fatia 5; `docs/06-desenho-modulos.md` não foi atualizado (a entrega está registrada aqui).
+
+## Correções do QA
+
+Regra mantida (aprovada na fatia 2): acesso por concessão; a exceção pessoal sobrepõe nos dois sentidos; «Nenhum» é exceção pessoal.
+
+- **M1 (destino dos avisos):** a solicitação de documento e o pedido de versão vigente pelo QR agora avisam os **Gestores de Documentos na unidade da área do documento/solicitação** (sem área ou Corporativo: Gestores no Corporativo), em vez da Qualidade toda. Sem nenhum, cai para os Gestores do SGI. Função nova `gestoresDeDocumentosDaArea` (`acesso-documentos.ts`), chamada com o `tx` dentro da transação. Testes antigos que esperavam «só a Qualidade» foram atualizados (agora Gestor do SGI, Qualidade e Diretoria do cenário).
+- **M2 («Nenhum» x tarefa):** `visibilidade-documento.ts` só dá a visão pela tarefa de tramitação a quem tem Usuário em alguma unidade (`veAlguma`); «Nenhum» corta tudo. `definirAcessoDaPessoa` passou a devolver `{ aviso }`: «A pessoa tem etapas de tramitação pendentes; reatribua em Documentos.» quando a pessoa fica sem acesso a Documentos e tem etapa PENDENTE em revisão em tramitação. Não reatribui sozinho. A tela da pessoa mostra o aviso (`?ok=etapas`).
+- **B1 (N+1):** `carregarBaseDeLeitura` lê unidades, áreas e acessos uma vez por empresa; `idsDoPublico` aceita essa base (tarefa diária e lista mestra) e não consulta mais por documento.
+- **B2:** teste «tarefa diária» de `tests/rnc.db.test.ts` com limite de 60 s. A tarefa percorre todas as empresas do banco de teste (que cresce com as execuções); só o tempo foi ampliado, as asserções seguem iguais. Em banco novo passa dentro dos 5 s padrão.
+- **B3:** `exigirGestorDoDocumento` devolve «não encontrado» quando a pessoa nem lê o documento (ex.: Administrador sozinho, Nenhum, unidade fora do escopo) e «sem permissão» só para quem lê e não gere. Teste de impressão ajustado para o Administrador sozinho.
+- **Testes novos:** `tests/documentos-qa4.db.test.ts` (5 casos: M1 por unidade e sem área, M1 pedido pelo QR e fallback, M2 aviso e corte de visão, B3).
+- **Validação:** banco novo (PG16, porta 5433), 26 arquivos / 332 testes passando; `tsc --noEmit` limpo; `npm run build` ok. O ESLint não roda neste checkout (não há `eslint.config.*`).
