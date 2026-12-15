@@ -34,3 +34,6 @@ Repositório: /home/user/vigen-novo, branch main, commit local (sem push). Migra
 - Quem usa só o `db` global em transações próprias futuras deve passar `tx` (comentado em acessos.ts).
 - ESLint: o repositório não tem `eslint.config`, então não foi rodado. Sem ícones Lucide. Sem MFA/SSO (fora do escopo).
 - Banco de teste compartilhado e grande (milhares de empresas) deixa `rnc.db.test` (tarefa diária global) lento até estourar 5 s: não é regressão; em banco limpo passa.
+
+## Correção M2 (QA)
+`editarUsuario` agora devolve `{ aviso }`. Se os papéis mudaram, o perfil passa para o pronto equivalente ao papel mais amplo (mesma regra do backfill), na mesma transação, com Histórico `perfil_trocado_por_papeis` (de/para). Exceções individuais são mantidas; havendo exceções, o aviso «A pessoa tem exceções de acesso; revise em Acessos.» aparece na tela da pessoa (`?ok=excecoes`). Editar sem mudar papéis não mexe no perfil. M1 (auto-ampliação pelo Administrador) intocado. B3: o aviso `client.query()` aparece ao rodar só os casos «sem impasse» e «isolamento» de acessos.db.test (consultas que falham/rollback no adaptador pg do Prisma); origem exata não apurada, não aparece em usuarios.db.test.
