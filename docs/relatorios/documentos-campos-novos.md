@@ -48,3 +48,10 @@ Alterados: `prisma/schema.prisma`, `src/servidor/{documentos,documentos-front,do
 - Novo teste: mudar a unidade da área reflete na lista, no filtro, nas opções, nos dois CSVs e no detalhe (`unidadeEditavel: false`).
 - Verificação: tsc limpo; lint 0 erros; Vitest 446/446; Playwright em banco novo `doccampos_e2e2_teste` (migrado): ver resultado abaixo.
 - Playwright: 31/31 passaram.
+
+## Responsável obrigatório em documento novo (aprovado pelo Eric)
+- Obrigatório nos três caminhos que criam documento: formulário **Novo**, **aceite de solicitação NOVO** e **cadastro de documento externo** (`exigirResponsavel` + `validarCampos`: pessoa ativa da mesma empresa). Aceite de solicitação de REVISÃO não cria documento e não exige. Documentos antigos podem ficar sem; a **edição não exige** (pode limpar). Sem migração nova.
+- Servidor: `criarDocumento` e `cadastrarDocumentoExterno` exigem `responsavelId` no tipo (o compilador aponta chamadas esquecidas); `aceitarSolicitacao` recebe `responsavelId` opcional no tipo mas o exige ao criar documento. Recusa acontece antes de gastar número de código e sem consumir a solicitação. No documento externo a unidade também passa a ser gravada a partir da área.
+- Telas: select "Responsável *" obrigatório no Novo, no cadastro de externo e na análise da solicitação (só quando é pedido de documento novo). `src/servidor/demo.ts` e os testes/e2e existentes passaram a informar o responsável.
+- Testes (`tests/documentos-campos.db.test.ts`, 11 testes): recusa sem responsável nos três caminhos, outra empresa recusada, inativo recusado, solicitação continua pendente após recusa, revisão aceita sem responsável. e2e: `documentos.spec` e `ciencia.spec` escolhem o responsável.
+- Verificação: tsc limpo; lint 0 erros; Vitest 447/447 em banco novo `doccampos_v2_teste` (no banco antigo, inchado por muitas execuções, o teste "Ciência pendente há 7 dias" estoura os 30 s por varrer todas as empresas; passa no banco novo); Playwright 31/31 em banco novo `doccampos_e2e3_teste`. O Postgres da 5433 caiu de novo e foi reiniciado.
