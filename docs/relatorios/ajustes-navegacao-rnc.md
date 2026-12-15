@@ -23,3 +23,8 @@ Repositório: `/home/user/vigen-novo`. Sem migração, sem commit/push.
 - "Falta" no painel é derivado do status e das contagens (regra simples do desenho; pode ser refinada).
 - Clique do `<td>` em teste automatizado precisa de `force: true` (o link esticado intercepta, comportamento esperado do padrão).
 - Se um `.next/dev/types` antigo quebrar o build do e2e depois de mover rotas, apagar `.next/dev/types`.
+
+## Ajuste final: redirecionamento do Plano de Ação
+- `/plano-de-acao/[id]`: depois de `obterAcao` (que já dá 404 para ação invisível ou de outra empresa, então nada vaza), se a ação tem RNC e a pessoa entra no módulo RNC, redireciona no servidor para `/rnc/acoes/[id]` (mantém `?ok=`). Ação avulsa fica; quem não entra no módulo RNC continua vendo o detalhe no Plano de Ação (evita ser mandada ao Início). E-mails, sino e Início passam a levar ao RNC sem mudar esses serviços.
+- Testes: vitest novo (ação de NC tem `rncId`, avulsa não); e2e: avulsa permanece, ação de outra empresa dá 404 nas duas rotas. Não há ação de NC semeada no e2e, então o redirecionamento em si não tem e2e (coberto só pela regra no código).
+- Resultados: tsc limpo, lint 0 erros, Vitest 436/436, Playwright 30/30 (o teste do menu foi "flaky", passou no retry; depende de tempo de transição).
