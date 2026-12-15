@@ -31,3 +31,11 @@ tsc OK; build OK; lint 0 erros/32 avisos; vitest 30 arquivos/376 testes (banco n
 ## Commits
 - 60e7a22 ESLint + lint script
 - (segundo commit) e2e e timeout de testes — ver git log
+
+## Correção da caixa sem evidência (vigen-novo)
+- **Diagnóstico:** a caixa «Confirmo a conclusão sem evidência» (`plano-de-acao/[id]/page.tsx`) já é não controlada e de Server Component; a hidratação NÃO a desmarca. Provado com e2e que segura os scripts, marca a caixa e libera a hidratação: continua marcada, sem mudar o código da página.
+- **Causa real do e2e do rnc:** corrida do teste. O texto «Melhoria» aparece também na página da RNC, e lá existe outra caixa (`apontamentoIds`). O `getByRole("checkbox").check()` marcava a caixa da página antiga antes da navegação; a ação era concluída sem a confirmação (erro «A ação não tem evidência»). O `networkidle` só atrasava o suficiente. Correção: `waitForURL(/plano-de-acao/)` e caixa localizada pelo nome «sem evidência»; `networkidle` removido.
+- **Risco real de hidratação encontrado:** `configuracoes/acessos/matriz-editor.tsx`. Antes do JS mostra a lista simples; ao hidratar troca pela matriz com estado vindo de `atuais`, perdendo cliques feitos nesse intervalo (reproduzido). Correção: a lista simples copia as marcações do DOM para o estado ao sair de cena (ref com função de limpeza + `key` distinta nas duas raízes).
+- **Revisados, sem mudança:** demais checkboxes/radios/selects usam `defaultChecked`/`defaultValue` (não controlados). Controlados restantes: seletores Empresa/Unidade em `componentes/casca-menu.tsx` (risco baixo: só quem escolhe e aplica exatamente durante a hidratação; não corrigido, fora da fatia) e as caixas do diálogo da matriz (só existem após hidratar).
+- **e2e novo:** `e2e/hidratacao.spec.ts` (2 testes, scripts presos via `route`): caixa sem evidência e matriz de acessos.
+- **Verificação:** lint 0 erros/32 avisos; tsc OK; build OK; vitest 31 arquivos/397 testes (banco novo _teste); e2e 21/22. A falha é `convite.spec.ts:13` (reenvio «menos de 60 minutos»), que existia antes: o HEAD passou a contar só envio efetivo e o sandbox não tem RESEND_API_KEY, então nada é enviado. Não tem relação com esta correção.
