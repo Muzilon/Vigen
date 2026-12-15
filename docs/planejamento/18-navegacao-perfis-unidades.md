@@ -120,3 +120,4 @@ Cada fatia passa por revisão de segurança e por testes em banco novo antes de 
 - **Unidades afetadas (removido):** o campo sai da RNC. NC de uma unidade fica nessa unidade; NC de mais de uma unidade vai para o Corporativo com um apontamento por unidade. As unidades afetadas passam a ser as unidades dos apontamentos.
 - **Ação reprogramada:** no quadro, fica na coluna Em andamento com a etiqueta "Reprogramada" e a nova data. "Atrasada" é calculada pelo prazo vigente; não dá para arrastar para lá nem tirar de lá.
 - **Mockups do módulo NC encerrados (14/12/2026).** Verificação de eficácia e Cancelamentos serão feitos direto na implementação.
+- **Fatia 5 (Navegação) — responsável:** `agente-ux-ui` é dono do resultado. `agente-responsivo`, `agente-feedback-acessibilidade` e `agente-visao-minimalista` entram só como revisores.
