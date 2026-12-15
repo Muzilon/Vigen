@@ -47,3 +47,11 @@ DATABASE_URL=postgresql://postgres@localhost:5433/aud5_teste npx prisma migrate 
 env -u DATABASE_URL DATABASE_URL_TESTE=postgresql://postgres@localhost:5433/aud5_teste npx vitest run
 env -u DATABASE_URL CI=1 DATABASE_URL_E2E=postgresql://postgres@localhost:5433/aud5_e2e_teste npx playwright test --trace off
 ```
+
+## Correções do QA
+
+- **M1 (área inativa)**: `abrirRncDaConstatacao` valida a área do processo antes de criar qualquer coisa e recusa com "A área X do processo Y está inativa; reative ou troque a área do processo antes de concluir". Vale na conclusão (transação desfeita, status continua "em execução") e no "Abrir RNC" manual. Teste: `área do processo inativa ou de outra unidade…`.
+- **M2 (RNC única)**: migração aditiva `20261218090000_constatacao_rnc_unica` com índice único parcial `("rncId","empresaId") WHERE "rncId" IS NOT NULL` em `AuditoriaConstatacao` (o Prisma não representa índice parcial no schema; fica só no SQL). Teste: duas constatações não apontam para a mesma RNC; várias sem RNC continuam permitidas.
+- **M3 (área da unidade)**: `criarAuditoria` agora exige que a área de cada processo seja da unidade da auditoria (antes aceitava também áreas da Corporativa; erro "A área X pertence a outra unidade"). Na conclusão e no "Abrir RNC", área que mudou para outra unidade é recusada com mensagem clara ("não pertence à unidade da auditoria"). A RNC automática sempre cai na unidade da auditoria (asserção no teste). Mudança de comportamento da fatia 1: áreas da Corporativa não podem mais ser auditadas em unidade não corporativa.
+- **Baixo (circular)**: `filtroVisibilidadeAuditoria` foi para `src/servidor/auditorias-visibilidade.ts` (reexportada por `auditorias.ts`); `auditorias-constatacoes.ts` importa de lá, sem ciclo.
+- **Resultados** (bancos novos `aud6_teste` e `aud6_e2e_teste`): tsc limpo; ESLint 0 erros (33 avisos antigos); Vitest 39 arquivos, 489 testes, todos passando; Playwright 39 passaram e 1 falhou nas duas tentativas da rodada completa, o de sempre `rnc.spec.ts` "menu lateral" (antigo, de timing; passa isolado).
