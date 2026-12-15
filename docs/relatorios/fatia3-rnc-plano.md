@@ -37,3 +37,17 @@ Migração `prisma/migrations/20261215180000_rnc_apontamentos_acoes_nc/`; `prism
 - Ação manual do Plano exige Gestor do módulo Plano de Ação na unidade da área (antes: Qualidade/SGI/Diretoria) — equivalente nos perfis prontos.
 - ESLint não rodado (repositório sem `eslint.config`, como na fatia 2). Em banco de teste compartilhado e grande, os testes de tarefa diária global estouram 5 s (conhecido; em banco limpo passam).
 - Pedir ao `agente-qa-revisao` revisão de isolamento antes de publicar (a migração toca RNC/Ação e regras de visibilidade).
+
+## Correções do QA
+
+Achados de `fatia3-rnc-plano-qa.md` corrigidos (decisões do Eric aplicadas):
+- **Migração:** regra mantida (Alta/Crítica -> MAIOR; demais -> MENOR), sem mudança.
+- **M1:** `filtroVisibilidade` (ação) agora lê `Empresa.rncVisibilidade`. Com "só envolvidos", a ação de NC exige Gestor do módulo na unidade, ou ser nomeado na RNC (registrou, tratador, participante), ou responsável/criador da ação. Vale para a lista "Todas" e para `obterAcao`, que só devolve causa raiz e apontamentos se a pessoa vê a RNC (`filtroVisibilidadeRnc`).
+- **B1:** `adicionarApontamento` exige nível Usuário em RNC na unidade da área escolhida.
+- **B2:** `definirReincidencia` percorre a cadeia e recusa ciclo (direto ou em cadeia); trava por empresa com `pg_advisory_xact_lock` contra trocas simultâneas em cruz.
+- **B5:** não se liga eficácia em ação cancelada; `pode.avaliarEficacia` do detalhe da ação inclui o tratador; N+1 de `pendenciasDeEficaciaDeAcoes` removido (unidades de Gestor lidas uma vez).
+- **Testes novos (5):** M1 (2), B1, B2, B5 em `tests/rnc-fatia3.db.test.ts`. Total: 315 passando; `tsc` e `npm run build` ok.
+
+**Pendências para o Eric:**
+- **B3:** gestor de área ainda vê RNC/ação Restrita da sua área sem concessão no módulo (regra herdada; não alterado).
+- **B4:** conferir em produção quantos usuários sem nenhum papel ficaram sem perfil no backfill da fatia 2, antes do deploy.
