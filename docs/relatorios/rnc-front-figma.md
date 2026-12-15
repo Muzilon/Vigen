@@ -50,3 +50,12 @@ Menu recolhido só com ícones, ponto indicador e linha separadora; expandido po
 - `npx tsc --noEmit`: limpo.
 - Vitest (banco `rncui_teste`, `postgresql://postgres@localhost:5433/rncui_teste`; a URL com `host=/tmp&port=5433` do enunciado não funcionou com o Prisma, usei TCP na 5433): 399/399 passaram. Uma execução anterior rodando em paralelo com o lint teve 1 falha não identificada; repetida isoladamente, passou 2 vezes (provável lentidão sob carga).
 - Playwright: 23/23 passaram (inclui o novo teste da lista, exportação e filas, e as duas rotas novas no teste de 390 px).
+
+## Correções do QA
+
+- **M1**: novo `tests/rnc-exportar.db.test.ts` chama a rota `/rnc/exportar` direto (sessão e escopo trocados por valores fixos): sem sessão 401, Administrador puro 403, usuário comum recebe CSV com BOM e sem RNC confidencial alheia nem de outra empresa. Em `tests/navegacao.db.test.ts`: `lerFiltros` com valores inválidos, `q` longo, e unidade fora da lista permitida descartada.
+- **M3**: `modulosDaPessoa` não calcula mais contadores (itens só dizem qual contador mostrar). O menu busca `GET /rnc/contadores` (nova rota, 401/403 como a exportação, mesmas regras de `contadoresRnc`) somente quando a pessoa está dentro do módulo RNC, e refaz a busca a cada página. Fora do módulo nada é consultado. Consequência: os números aparecem logo após a hidratação, não no HTML inicial; o ponto de pendência de "Ações das NC" e "Verificação" também vem dessa busca.
+- **B1**: `celula()` neutraliza também texto que começa com espaços/quebra de linha/tab antes de `= + - @` (testes com "  =1+1", "\n=1", "\t@x" e texto normal).
+- **B2**: data da coluna "Criada em" e nome do arquivo usam o fuso da empresa (`Empresa.fuso`, padrão America/Sao_Paulo). Teste: 01:00 UTC de 02/01 vira 01/01.
+- **B4**: teste de contadores e fila com unidade válida no recorte (conta na unidade da RNC, zero em outra unidade da mesma empresa).
+- Resultados: lint 0 erros (32 avisos antigos), tsc limpo, vitest 403/403 e e2e 23/23 em banco novo `rncui2_teste` (`postgresql://postgres@localhost:5433/rncui2_teste`). No banco antigo, acumulado de várias execuções, testes que varrem todas as empresas deram timeout; por isso o banco novo.
