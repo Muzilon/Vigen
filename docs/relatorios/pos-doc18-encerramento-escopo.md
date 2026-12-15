@@ -19,3 +19,8 @@
 ## Pendente / observações
 - Documentos sem área (da empresa toda) somem quando se escolhe Unidade/Empresa do grupo (é filtro por unidade da área). Decisão do Eric se devem aparecer sempre.
 - Telas não abertas no navegador nesta fatia.
+
+## Nota (decisão do Eric): escopo em Documentos inclui a empresa toda
+- `filtroDeEscopoDocumento` (`escopo-puro.ts`) agora devolve os documentos da unidade/empresa do grupo escolhida MAIS os da empresa toda (sem área, ou de área da unidade Corporativa, mesma definição de `acesso-documentos.ts`). Vale para a lista, a lista mestra e o CSV. Sem escolha continua `{}`; o `OR` nunca fica vazio.
+- Continua por AND com o filtro de visibilidade: quem não vê um documento da empresa toda segue sem vê-lo. Isto resolve o ponto pendente acima sobre documentos sem área sumirem.
+- Testes ajustados em `tests/pos-doc18.db.test.ts` e `tests/escopo.test.ts`.
