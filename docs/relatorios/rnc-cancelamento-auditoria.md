@@ -55,3 +55,12 @@ Alterados: `prisma/schema.prisma` (o `prisma format` realinhou colunas), `src/se
 3. Remover de vez `cancelarRnc` direto (hoje só seed e testes) exige reescrever testes antigos; deixei para não ampliar o escopo.
 4. A decisão fica no detalhe (não há botão de aprovar direto na fila); se quiser aprovar pela fila, é tela nova (agente-ux-ui).
 5. Revisão do `agente-qa-revisao` recomendada (autorização e concorrência).
+
+## Correções do QA
+
+- **M-A**: `alterar` (rnc.ts) e o encerramento automático de Observação/Oportunidade (`rnc-apoio.ts`) chamam `encerrarPedidoCancelamentoPendente` (novo `rnc-cancelamento-apoio.ts`, sem ciclo de import): ao chegar em qualquer status final (encerrada, improcedente, eficaz, cancelada), o pedido pendente vira ENCERRADO na mesma transação, com histórico `cancelamento_encerrado`. Teste: improcedente na análise crítica e cancelamento direto.
+- **M-B**: `retirarCancelamentoRnc(ctx, pedidoId, versaoDoPedido)`: quem pediu ou Gestor do SGI que veja a RNC; pedido pendente vira ENCERRADO, histórico `cancelamento_retirado`, `versao` otimista; libera novo pedido. Botão "Retirar o pedido de cancelamento" no detalhe (`pode.retirarCancelamento`). Testes: retirar libera novo pedido, outra empresa e quem não é solicitante/Gestor não retiram, versão velha dá conflito.
+- **B-A**: a auditoria do CSV não grava o texto de `q`: só `comBusca` e `tamanhoBusca`. Teste confere que o texto não aparece.
+- **B-B**: `cancelamentos/page.tsx` formata datas no fuso da empresa.
+- **B-D**: `cancelarRnc` direto saiu de `rnc.ts` e foi para `src/servidor/interno/rnc-cancelar-direto.ts` (uso exclusivo de demo e testes). Teste garante que nada em `src/app` o importa; `demo.ts` e `tests/rnc.db.test.ts` passaram a importar de lá.
+- Verificação (bancos novos `cancel2_teste` e `cancel2_e2e_teste`): tsc limpo; lint 0 erros (31 avisos antigos); Playwright 24/24; Vitest 417/418, a única falha é `resumo-diario.db` (corrida conhecida do envio diário global; passa isolada).
