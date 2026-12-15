@@ -12,7 +12,7 @@ Repositório: `/home/user/vigen-novo` (main, sem commit/push, sem `git stash`). 
 - **Idempotência**: hash SHA-256 do arquivo + empresa guardado no Historico (`Auditoria`/`importada`), conferido dentro da transação com a empresa travada. Repetido ou simultâneo é recusado ("já foi importado (AUD-…)"); falha desfaz tudo e não bloqueia nova tentativa. Sem mudança de schema.
 - **Historico**: quem, quando, nome do arquivo (sem caminho/HTML), nº de abas/itens/constatações/RNCs/linhas ignoradas; sem texto de evidência.
 - **Ajuste em fatia 2** (`auditorias-rnc.ts`): `tipoRncDaNorma` com norma combinada (ex.: "9001 / 14001 / 45001") devolve Qualidade (antes cairia em Meio ambiente). Norma única mantém a regra.
-- **Config**: novo `next.config.ts` com `serverExternalPackages: ["exceljs"]` e `serverActions.bodySizeLimit: "5mb"` (o padrão do Next, 1 MB, barraria o arquivo). Vale para todas as Server Actions do sistema.
+- **Config**: novo `next.config.ts` só com `serverExternalPackages: ["exceljs"]` (ver M2 abaixo: o limite global de Server Actions NÃO foi alterado).
 
 ## Dependências / npm audit
 
@@ -48,3 +48,10 @@ env -u DATABASE_URL DATABASE_URL_TESTE=postgresql://postgres@localhost:5433/aud8
 env -u DATABASE_URL CI=1 DATABASE_URL_E2E=<outro banco _teste migrado> npx playwright test --trace off
 ```
 Tela: `/auditorias/importar` como Gestor, enviando `tests/fixtures/auditoria-externa-ficticia.xlsx`.
+
+## Correções do QA
+
+- **M1 (zip bomb)**: `conferirZip` agora descompacta CADA entrada antes do exceljs, com limite REAL de bytes (`inflateRawSync` com `maxOutputLength` = tamanho declarado + 1), usando os offsets do diretório central. Declarado diferente do real (menor ou maior) é recusado; soma real > 60 MB ou entrada > 40 MB também; método de compressão diferente de armazenado/deflate é recusado. Teste: zip de 50 MB reais com tamanho declarado adulterado para 1000 bytes é recusado em < 1,5 s sem inflar os 50 MB; declarado maior que o real também é recusado.
+- **M2 (limite de corpo)**: removido `serverActions.bodySizeLimit` (Server Actions voltam a 1 MB). Envio e confirmação passaram para o Route Handler `src/app/(logado)/auditorias/importar/enviar/route.ts` (lógica em `src/servidor/auditorias-importar-http.ts`): 401 sem sessão, 403 sem Gestor de Auditorias, 403 para `Origin` de outro site, 413 por `Content-Length` > 4 MB + 64 KB ANTES de ler o corpo e 413 durante a leitura (contagem real de bytes, também sem Content-Length), 400 para formato/extensão inválidos e erros de regra. `acoes.ts` foi removido; `formulario.tsx` usa `fetch` e `router.push` ao confirmar. Testes: unitários (401/403/403 origem/413 sem ler o corpo/413 chunked/200/400) e e2e (401, 403, 413 por HTTP).
+- **M3 (idempotência)**: a chave agora é hash + empresa + UNIDADE (a consulta ao Historico filtra por `hash` e `unidadeId`). Teste: o mesmo arquivo entra em outra unidade (AUD-002-26) e é recusado ao repetir na mesma.
+- **Resultados** (bancos novos `aud8_teste` e `aud8_e2e_teste`): `tsc` limpo; ESLint 0 erros (33 avisos antigos); Vitest 521 testes, 520 passaram, 1 oscilação antiga de carga (`resumo-diario`, passa isolado 7/7); Playwright 43/43. `npm audit --omit=dev`: 12 (6 moderadas, 5 altas, 1 crítica) contra 7 antes do exceljs; as altas e a crítica são as mesmas de antes (prisma/effect/mysql2/deepmerge-ts, cross-spawn); as 5 novas são moderadas (`glob` via archiver do exceljs).
