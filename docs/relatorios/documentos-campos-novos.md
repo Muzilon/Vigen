@@ -42,3 +42,9 @@ Alterados: `prisma/schema.prisma`, `src/servidor/{documentos,documentos-front,do
 - Registro em `docs/06-desenho-modulos.md` ("Pxx entregue"): o arquivo não existe em `vigen-novo/docs` e não foi tocado; o agente principal registra se quiser.
 - Revisão pelo `agente-qa-revisao` (mudança de schema e de isolamento entre empresas).
 - Responsável como FK de processo e Unidade como regra de acesso: decisões futuras.
+
+## Correção pós-QA (Médio 2): unidade sempre da área atual
+- Com área, a unidade exibida, filtrada (pílula e opções) e exportada (os dois CSVs) é SEMPRE `area.unidadeId` atual; `Documento.unidadeId` é ignorado. O valor gravado só vale para documento sem área (Corporativa). Ajustados `documentos-front.ts` (lista/filtro/CSV), `documentos-mestra.ts` (CSV completo) e `documentos-tela.ts` (detalhe). O formulário de edição já mostrava a unidade só como texto quando há área (não editável).
+- Novo teste: mudar a unidade da área reflete na lista, no filtro, nas opções, nos dois CSVs e no detalhe (`unidadeEditavel: false`).
+- Verificação: tsc limpo; lint 0 erros; Vitest 446/446; Playwright em banco novo `doccampos_e2e2_teste` (migrado): ver resultado abaixo.
+- Playwright: 31/31 passaram.
