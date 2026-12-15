@@ -52,7 +52,7 @@ Seed demo (`demo.ts`): uma auditoria "Auditoria interna de Produção e Manuten�
 
 - Fatia 2: página Constatações (lista/filtros), "Abrir RNC" por NC (e manual para O/OM), vínculo e status da RNC, editar auditoria pela UI (o serviço `editarAuditoria` existe; não há tela), modo "um item por vez" no celular com índice fixo no rodapé (hoje o checklist é uma lista única responsiva), linha expansível mostrando questões por cláusula na lista de modelos (hoje a lista abre o modelo).
 - Fatia 3: importação da planilha do auditor externo (prévia, RNCs criadas na hora com desmarcar, aviso se o índice divergir da planilha); `origem = IMPORTADA` já existe no CHECK.
-- Backfill: perfis prontos de empresas JÁ existentes não ganham Auditorias (o Postgres não deixa usar o valor novo do enum na mesma transação). O Gestor do SGI já tem tudo; o Administrador concede em Perfis/Acessos, ou uma migração seguinte pode inserir as concessões. Decisão para o Eric.
+- Backfill (resolvido): segunda migração `20261217100000_auditorias_perfis_existentes` (separada porque o valor novo do enum só pode ser usado após o commit da primeira) concede Auditorias/Gestor/todas as unidades aos prontos Diretoria e Analista da Qualidade Corporativo das empresas já existentes (mesma regra das empresas novas), só INSERT, idempotente (NOT EXISTS), não toca perfis personalizados (`chavePronto` nulo) nem prontos de nível Usuário, e registra `concessao_migrada` no Historico. Teste: `Auditorias: migração dos perfis prontos de empresas existentes` (remove a concessão para simular empresa antiga, roda o SQL, confere, repete, compara com empresa nova). Também aplicada em banco novo com migrações em sequência.
 - `docs/06-desenho-modulos.md` não existe no repositório `vigen-novo`, então a seção "Pxx — entregue" não foi registrada; este relatório a substitui.
 
 ## Resultados
@@ -73,3 +73,22 @@ env -u DATABASE_URL CI=1 DATABASE_URL_E2E=postgresql://postgres@localhost:5433/a
 
 - Acidente de processo: um `git stash pop` meu aplicou por engano um stash antigo e alheio (`stash@{0}`, "WIP on main: e9c37fc Documentos 5b", com arquivos de documentos/validar-doc). Desfiz: restaurei do HEAD todos os arquivos que ele tocou (exceto o schema, onde ele só trazia uma linha que já está no HEAD). A árvore contém só o meu trabalho; o stash antigo continua guardado e intacto na lista (`git stash list`). Convém conferir `git status`/`git diff --stat` antes de commitar.
 - Nada foi commitado nem enviado.
+
+## Conferência dos arquivos modificados (diff contra HEAD, sem resíduo do stash Documentos 5b)
+
+- `prisma/schema.prisma`: +214 linhas (enum `AUDITORIAS`, 8 modelos novos, relações inversas em Unidade/Area/Usuario/Rnc); o resto do diff é só realinhamento de espaços do `prisma format` (`git diff -w` sem nenhuma linha removida). Nenhuma linha do stash (`tokenValidacao` já estava no HEAD).
+- `src/servidor/acesso-documentos.ts` (2 linhas): tipo do `modulo` em `conv` passou de união de 3 módulos para `ModuloAcesso`, senão o 4º valor do enum não compilava; mais o import do tipo.
+- `src/servidor/acessos.ts` (2 linhas): `AUDITORIAS` em `MODULOS` e em `ROTULO_MODULO`.
+- `src/servidor/navegacao.ts`: módulo no menu (itens, contadores `auditorias`/`constatacoes`), escopo por módulo, pendência do auditor e `podeEntrarNoModuloAuditorias`.
+- `src/app/componentes/casca-menu.tsx` (2 linhas): tipo dos escopos com `AUDITORIAS` e URL `/auditorias/contadores`.
+- `src/app/componentes/icones.tsx`: ícone `auditoria` (ClipboardCheck).
+- `src/app/componentes/selo.tsx`: tons dos status EM_EXECUCAO, EM_RELATORIO, REALIZADA, ATRASADA.
+- `src/app/componentes/rotulos.ts`: rótulos de status, resultado, origem, programa e meses.
+- `src/servidor/demo.ts`: exceção Auditorias do gestor de Produção, import e `trilhaAuditorias`.
+- `tests/acessos.db.test.ts`, `tests/perfis.db.test.ts`, `tests/demo.db.test.ts`: contagens esperadas com o 4º módulo (perfis Gestor trazem 4 concessões; matriz com 4 linhas; +1 concessão na Norte; auditoria demo).
+- `e2e/global-setup.ts`, `e2e/apoio/estado.ts`: auditora, auditoria planejada e auditoria de outra empresa para os testes novos.
+- Demais itens do `git status` são arquivos novos (`??`) desta fatia.
+
+## Rodada final (bancos novos `aud2_*`/`aud3_teste`)
+
+tsc limpo; ESLint 0 erros; Playwright (`aud2_e2e_teste`, CI=1): 39 passaram, 0 falhas; Vitest: 475/476 em cada rodada completa, com UMA falha diferente a cada vez e em arquivos alheios ao módulo (`avisos`, `demo`, `convites`: concorrência/estado compartilhado do banco de teste); todos passam quando rodados sozinhos, e uma rodada anterior fechou 475/475. Os 23 testes de auditorias passam sempre.
