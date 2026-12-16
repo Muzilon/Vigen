@@ -27,3 +27,12 @@ Problema: `enviarPendentes` mandava só `take: 500` por rodada, dos mais antigos
 - `npm run build`: ok.
 - Nenhum arquivo de Indicadores foi tocado. Nada foi commitado.
 - Não abri a tela no navegador: a mudança é só de servidor/cron, sem UI.
+
+## Correções pós-QA
+
+- **Falha transitória x definitiva** (`src/servidor/email.ts`): `enviarPeloResend` lança `ErroEnvioEmail` (`transitorio`, `retryAfterMs`). Transitório = 429, 5xx, rede e timeout (lê Retry-After); definitivo = demais 4xx. Em `avisos.ts` o transitório desfaz a reserva e devolve a tentativa; o definitivo consome como antes. Disjuntor: 3 transitórias seguidas, ou Retry-After maior que o orçamento restante (ou envio por `ids`, sem orçamento), encerra a rodada; Retry-After que cabe é esperado via `dormir` injetável.
+- **Throttle**: `criarThrottle` (relógio/sleep injetáveis) com `RESEND_ENVIOS_POR_SEGUNDO` (padrão 2; 0 = sem limite), aplicado dentro do transporte do Resend, portanto também ao envio imediato após evento.
+- **Aviso preso**: migração aditiva `20261219090000_aviso_reserva` (`Aviso.reservadoEm`). Reserva grava `reservadoEm` (+1 tentativa); sucesso grava `enviadoEm` e limpa a reserva; reserva com mais de 5 min (`RESERVA_MAX_MS`) é livre na seleção do lote e no UPDATE atômico (sem envio duplo). `usuarios.ts` (reenvio de convite): a janela "em envio" agora também considera `reservadoEm` recente; `demo.ts` limpa `reservadoEm`. Contadores/convites que leem `enviadoEm not null` seguem iguais.
+- **Catch externo**: devolve os contadores parciais (e recontagem de pendentes, se o banco responder), registrando o erro.
+- **Testes** (`tests/avisos-lotes.db.test.ts`, 11 no total): 429 sem consumir tentativa + disjuntor, Retry-After maior/menor que o orçamento, definitivo consome, reserva antiga retomada uma vez (com concorrência) e recente não, reserva sem `enviadoEm` durante o envio, contadores na exceção, throttle com relógio falso.
+- **Provas** (bancos novos): vitest 533/533, tsc limpo, lint 0 erros, build ok, Playwright 43/43.
