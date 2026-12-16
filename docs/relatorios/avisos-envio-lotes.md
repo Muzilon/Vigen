@@ -46,3 +46,9 @@ Problema: `enviarPendentes` mandava só `take: 500` por rodada, dos mais antigos
 - **Flake corrigido (convites):** em `reenviarConvite`, a checagem "em envio" agora vem antes da "já enviado"; na ordem anterior, um envio que terminasse entre as duas consultas passava por ambas e o convite saía em duplicata (teste «cliques simultâneos» falhava ~1 em 3).
 - **Testes** (`tests/avisos-lotes.db.test.ts`, fetch simulado, sem aumentar timeouts): Idempotency-Key igual nas retentativas; 10ª transitória consome tentativa; envio imediato não espera e deixa pendente sem gastar tentativa; desfazer não limpa reserva alheia.
 - **Prova em banco novo:** vitest 537/537, `tsc` limpo, `npm run lint` 0 erros (33 avisos antigos), `npm run build` ok, Playwright 43/43 em banco `_teste` novo.
+
+## Publicação
+- QA final: aprovado; Médio restante (409 do Resend com payload remontado) fechado incluindo hash SHA-256 do conteúdo na Idempotency-Key.
+- Suíte completa 537/537, tsc limpo, lint 0 erros.
+- Commit 73348ae em main; deploy de produção dpl_AsGnvzS2ur6CNuvYHXkZj7HsU9EG READY (migrações aditivas aviso_reserva e aviso_transitorias aplicadas).
+- Pendente (Eric): frequência do cron (diário x horário).
