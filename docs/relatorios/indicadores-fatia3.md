@@ -30,3 +30,9 @@ Alterados: `prisma/schema.prisma`, `plano-de-acao.ts`, `indicadores-avisos.ts`, 
 
 ## Pendente
 CSV de análises; registro em `docs/06-desenho-modulos.md`; revisão do `agente-qa-revisao` (isolamento, permissões cruzadas Plano/RNC); "saída para a análise crítica pela direção (9.3)" do plano não foi feita (fora do pedido); janela de 6 períodos e prazo de 15 dias são constantes (não configuráveis por empresa).
+
+## QA e publicação
+- Médio do QA (selo revelava RNC confidencial) e Baixo (origem com código de indicador invisível) corrigidos; teste ajustado.
+- vitest 626/626, Playwright 51/51, tsc limpo, lint 0 erros.
+- Commit 7031101 em main; deploy dpl_AmQGcdzHAmmq2XUzy2pVDQWFoBcY READY.
+- Fora da entrega: CSV das análises, saída para análise pela direção (9.3).
