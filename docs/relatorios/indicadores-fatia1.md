@@ -44,3 +44,6 @@ Repo `/home/user/vigen-novo` (base 73348ae). Nada commitado; stash@{0} intacto.
 - **B5:** `[id]/page.tsx` usa o fuso da empresa (`diaDaEmpresa`) em `dataHora`.
 - **Testes novos** (`tests/indicadores.db.test.ts`): lista com 520 indicadores (corte, situação além da posição 500, exportação completa e auditoria `truncada: false`, limite menor declara truncamento) e alerta com fallback para Gestor. O teto de 20.000 em si não é exercitado (custo), só o mecanismo via `limite` menor.
 - **Prova:** vitest 44 arquivos/574 testes verdes, tsc limpo, lint 0 erros, build ok, Playwright 48 verdes (bancos novos `ind1pq_*`).
+
+## Publicação
+- Commit 8b8c9c6 em main; deploy de produção dpl_EhCf6TwJoZu8y2KtLsn8RdqtKNEr READY (migrações aplicadas). Eric aprovou conceder Gestor em INDICADORES aos perfis prontos.
