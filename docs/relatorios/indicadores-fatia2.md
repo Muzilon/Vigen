@@ -58,3 +58,11 @@ Consequência para o usuário: a série de RNC e de Plano de um indicador autom�
 Testes (`tests/indicadores-automaticos.db.test.ts`): Usuário em RNC/Plano/Documentos não vê nenhum automático em nenhuma superfície (nem por id: 404) mas vê o manual; Gestor da unidade vê o da unidade e não o corporativo; Gestor em todas vê o corporativo; Gestor só de RNC não vê Plano/Documentos; administrador puro não vê RNC; outra empresa nunca vê; cadastro e responsável exigem Gestor; a conta exclui RNC e ação confidenciais e a RNC multiunidade por área. E2E (`e2e/indicadores.spec.ts`): Iara, só Usuária de RNC, recebe 404 no automático de RNC.
 
 Prova (bancos novos em `psql -p 5433`): migrate deploy; vitest completo com `DATABASE_URL_TESTE` 601/601; tsc limpo; `npm run lint` 0 erros; build (via webServer do Playwright) ok; Playwright completo 50/50 em banco `_teste` novo.
+
+## QA final e publicação
+- QA final: Médio 1 (vazamento por agregado) resolvido — nenhum registro contado fora do alcance do Gestor; Médios 2 e 3 resolvidos.
+- Médio restante (cache do painel não invalidava após escrita) corrigido: `versaoPainel` por empresa entra na chave do cache e muda a cada criar/editar/inativar/lançar; teste cobre.
+- Limitação: cache e invalidação são por instância (serverless) — outra instância pode mostrar até 30 s de atraso.
+- Suíte 601/601, tsc limpo, lint 0 erros, build ok.
+- Commit c6f3a2d em main; deploy de produção dpl_7rXYPPtZFLA6CFANW7Xak1pujiCJ READY.
+- Em aberto (Eric): incluir confidenciais nos automáticos corporativos exigindo Gestor do SGI.
