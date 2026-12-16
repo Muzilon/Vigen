@@ -36,3 +36,25 @@ Fatia 3 (análise crítica); tolerância configurável por empresa; registro em 
 - Testes novos (`tests/indicadores-automaticos.db.test.ts`): falha de um indicador não impede os demais nem `rodarAvisosDiarios`; parada por orçamento e retomada; nenhum período reaberto; fechamento só da empresa pedida; limite de linhas no painel; cache do painel não vaza entre usuários/empresas. Os testes antigos de painel rodam com `cachePainel.ttlMs = 0`.
 - Provas (banco novo, 24 migrações): vitest 600/600 com DATABASE_URL_TESTE, tsc limpo, lint 0 erros, build ok, Playwright indicadores + mobile 8/8.
 - Médio 1 (visibilidade dos automáticos) intocado, aguarda decisão do Eric.
+
+## Visibilidade dos automáticos (decisão A)
+
+Decisão do Eric (resposta ao Médio 1 do QA): o indicador automático continua contando tudo do módulo de origem, mas só é visível a quem é **Gestor do módulo de origem em TODO o escopo** do indicador (unidade: Gestor naquela unidade; corporativo: Gestor em todas as unidades; Gestor do SGI conta como Gestor em tudo). Vale em todas as superfícies (lista, detalhe e id direto = 404, painel, `resumoIndicadores` no Início, A lançar, sino/avisos, CSV, contadores), porque todas passam por `filtroVisibilidadeIndicador` (`src/servidor/indicadores-visibilidade.ts`). Indicador manual não mudou (basta Usuário em Indicadores).
+
+Quem cadastra um automático e o responsável escolhido exigem a mesma cobertura (`temCoberturaDaOrigem`). Administrador puro (`ehAdministradorPuro`) não vê nem cadastra automático de RNC, igual às RNCs.
+
+Conferência por fórmula: o perfil exigido enxerga TUDO o que a fórmula conta?
+
+| Origem | Regra de visibilidade usada | O que o Gestor ainda não via | Tratamento |
+|---|---|---|---|
+| RNC (`RNC_ABERTAS_PERIODO`, `RNC_EFICAZES_1A`) | `filtroVisibilidadeRnc`: Gestor do módulo na unidade vê Interno (inclusive «só envolvidos») e Restrito; rascunho já é excluído da conta | RNC **Confidencial** (só envolvidos nomeados e Gestor do SGI; o Gestor comum não vê) | Confidenciais **excluídas da fórmula** e do texto dela. Exigir Gestor do SGI para todo indicador de RNC foi descartado: o Gestor da unidade deixaria de ver o da sua unidade. |
+| RNC por área | RNC multiunidade pertence à unidade Corporativa, mas tem área de outra unidade | Gestor da unidade da área não vê a RNC dona da Corporativa | Indicador de área passa a exigir também `unidadeId` da área na conta. |
+| Plano (`PLANO_NO_PRAZO`) | `filtroVisibilidade` (ação): Gestor vê Interno e Restrito do módulo na unidade da área; ação de RNC já fica fora | Ação **Confidencial** | Excluída da fórmula. |
+| Documentos (`DOCUMENTOS_*`) | Gestor do módulo vê todos os estados dos documentos da unidade (e os sem área só com Gestor na Corporativa, o que o corporativo «todas» cobre) | nada (documento não tem nível de confidencialidade) | Sem ajuste. |
+| Auditorias (`AUDITORIAS_INDICE_MEDIO`) | Quem tem Usuário na unidade vê todas as auditorias dela | nada | Sem ajuste (a exigência de Gestor vem da decisão A). |
+
+Consequência para o usuário: a série de RNC e de Plano de um indicador automático não inclui itens confidenciais (explicado na descrição da fórmula). Dado já gravado antes da mudança não é reescrito (append-only).
+
+Testes (`tests/indicadores-automaticos.db.test.ts`): Usuário em RNC/Plano/Documentos não vê nenhum automático em nenhuma superfície (nem por id: 404) mas vê o manual; Gestor da unidade vê o da unidade e não o corporativo; Gestor em todas vê o corporativo; Gestor só de RNC não vê Plano/Documentos; administrador puro não vê RNC; outra empresa nunca vê; cadastro e responsável exigem Gestor; a conta exclui RNC e ação confidenciais e a RNC multiunidade por área. E2E (`e2e/indicadores.spec.ts`): Iara, só Usuária de RNC, recebe 404 no automático de RNC.
+
+Prova (bancos novos em `psql -p 5433`): migrate deploy; vitest completo com `DATABASE_URL_TESTE` 601/601; tsc limpo; `npm run lint` 0 erros; build (via webServer do Playwright) ok; Playwright completo 50/50 em banco `_teste` novo.
