@@ -26,3 +26,13 @@ Repo `/home/user/vigen-novo` (base 8b8c9c6). Nada commitado; stash@{0} intacto.
 
 ## Pendente
 Fatia 3 (análise crítica); tolerância configurável por empresa; registro em `docs/06-desenho-modulos.md` e revisão do `agente-qa-revisao` (isolamento); Mapa de Processos quando existir a entidade.
+
+## Correções pós-QA (M2, M3, B2, B3)
+
+- **M2 fechamento diário** (`indicadores-automaticos.ts`): uma consulta lista os períodos já lançados (escopada pelas empresas lidas) e só abre transação para o que falta; try/catch com log por indicador/período; orçamento próprio do laço (`ORCAMENTO_FECHAMENTO_MS` = 15 s, injetável com `orcamentoMs` e `relogio`), para e retoma no dia seguinte (idempotente). Em `avisos.ts` o fechamento fica em try/catch e o envio sempre recebe ao menos `ENVIO_MINIMO_MS` = 8 s.
+- **M3 painel** (`indicadores-painel.ts`): parciais em paralelo (concorrência 3); fórmulas que varrem em memória têm limite de linhas (`limites.linhas` = 20000, lê limite+1 e lança `LimiteDeLinhas`; o painel omite o parcial e o fechamento pula, sem gravar número errado); cache curto (30 s) em memória, chave = empresa + usuário + escopo + filtros + dia. Não usa `use cache`/`unstable_cache` do Next porque são compartilhados e o painel depende da sessão; por pessoa, nada vaza entre visibilidades.
+- **B2** `demo.ts`: `fecharPeriodosAutomaticos(new Date(), { empresaId })`.
+- **B3** formulário de edição: origem/fórmula travadas viram texto somente leitura com explicação (o valor vai oculto); escopo já era texto.
+- Testes novos (`tests/indicadores-automaticos.db.test.ts`): falha de um indicador não impede os demais nem `rodarAvisosDiarios`; parada por orçamento e retomada; nenhum período reaberto; fechamento só da empresa pedida; limite de linhas no painel; cache do painel não vaza entre usuários/empresas. Os testes antigos de painel rodam com `cachePainel.ttlMs = 0`.
+- Provas (banco novo, 24 migrações): vitest 600/600 com DATABASE_URL_TESTE, tsc limpo, lint 0 erros, build ok, Playwright indicadores + mobile 8/8.
+- Médio 1 (visibilidade dos automáticos) intocado, aguarda decisão do Eric.
