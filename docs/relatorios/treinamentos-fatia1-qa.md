@@ -17,3 +17,9 @@ Aprovados: isolamento entre empresas, permissões por unidade, append-only e cor
 
 ## Encaminhamento
 M1–M4 e B1–B4 vão para correção antes de publicar. B5–B8 ficam registrados.
+
+## Correções e publicação
+M1–M4 e B1–B4 corrigidos: busca só por nome/matrícula; sem fallback para AUTH_SEGREDO (falha fechada só no CPF, formato `v2:k1`); CPF_CHAVE no .env.example; "Mostrar completo" via POST; AAD `empresaId:pessoaId`; HMAC por empresa; erro técnico distinto; código morto removido.
+Provas: tsc limpo, lint 0 erros, vitest 663/663, build OK, Playwright 57/57.
+Publicado: commit b61489f, deploy dpl_tkTweLGgrP6WpDTmTKBgfhybFfjo READY (CPF_CHAVE criada antes pelo Eric).
+Pendentes: B5–B8; decisão de anonimização de Pessoa (LGPD).
