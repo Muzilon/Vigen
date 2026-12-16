@@ -36,3 +36,11 @@ Repo `/home/user/vigen-novo` (base 73348ae). Nada commitado; stash@{0} intacto.
 
 ## Como validar
 `DATABASE_URL=...ind1_teste npx prisma migrate deploy`; `env -u DATABASE_URL DATABASE_URL_TESTE=... npx vitest run tests/indicadores*.test.ts`; Playwright com `DATABASE_URL_E2E=...ind1_e2e_teste`; abrir `/indicadores` com o Gestor do SGI da demonstração.
+
+## Correções pós-QA
+- **M1 (CSV truncado):** `listarIndicadores` ganhou o parâmetro `limite` (tela = `LIMITE_LISTA` 500; exportação = `LIMITE_VARREDURA` 20.000, teto de segurança explícito) e devolve `total` e `cortada`. A tela mostra "Mostrando N de M; refine os filtros...". Se a exportação bater no teto, o CSV ganha uma linha final "ATENÇÃO: exportação truncada..." e o Histórico grava `truncada: true`.
+- **M2 (situação depois do corte):** o `take` de 1000 foi para o teto de 20.000 (+1 para detectar corte); a situação filtra o conjunto completo e o corte em `limite` vem por último.
+- **M3 (alerta só ao responsável):** `avisosDeIndicadoresSemLancamento` confere se o responsável está ativo e ainda vê o indicador; se não, avisa os Gestores ativos do escopo (unidade do indicador; corporativo = Gestor em todas as unidades). Idempotente pela chave `indicador:<id>:<período>:<pessoa>`; responsável ativo não dispara Gestor.
+- **B5:** `[id]/page.tsx` usa o fuso da empresa (`diaDaEmpresa`) em `dataHora`.
+- **Testes novos** (`tests/indicadores.db.test.ts`): lista com 520 indicadores (corte, situação além da posição 500, exportação completa e auditoria `truncada: false`, limite menor declara truncamento) e alerta com fallback para Gestor. O teto de 20.000 em si não é exercitado (custo), só o mecanismo via `limite` menor.
+- **Prova:** vitest 44 arquivos/574 testes verdes, tsc limpo, lint 0 erros, build ok, Playwright 48 verdes (bancos novos `ind1pq_*`).

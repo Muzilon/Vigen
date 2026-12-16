@@ -488,6 +488,9 @@ Com o motor de aprovação (commit anterior) e este módulo, o **P1 está comple
   (9 casos: gating, permissão/responsável, período inválido/futuro, correção, trigger, automático do plano de ação conferido com os itens
   reais, automático de RNC, alerta idempotente, isolamento, listas e dashboard).
 
+
+**Correções pós-QA (fatia 1):** lista e CSV sem corte silencioso (tela 500 com aviso "mostrando N de M"; exportação até 20.000, com linha final e `truncada` no Histórico se bater no teto); filtro de situação sobre o conjunto completo; alerta de falta de lançamento cai para os Gestores do escopo quando o responsável está inativo ou sem acesso; data/hora do detalhe no fuso da empresa. Relatório: `docs/relatorios/indicadores-fatia1.md`.
+
 ## P7 — Treinamentos e competências entregue (2026-09-26) — P7 completo
 
 - **Schema** (migração `20260927500000_treinamentos`): `Treinamento` (nome único, `TipoTreinamento` INTEGRACAO/NR/RECICLAGEM/TECNICO/OUTRO,
