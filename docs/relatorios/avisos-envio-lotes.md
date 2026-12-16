@@ -36,3 +36,13 @@ Problema: `enviarPendentes` mandava só `take: 500` por rodada, dos mais antigos
 - **Catch externo**: devolve os contadores parciais (e recontagem de pendentes, se o banco responder), registrando o erro.
 - **Testes** (`tests/avisos-lotes.db.test.ts`, 11 no total): 429 sem consumir tentativa + disjuntor, Retry-After maior/menor que o orçamento, definitivo consome, reserva antiga retomada uma vez (com concorrência) e recente não, reserva sem `enviadoEm` durante o envio, contadores na exceção, throttle com relógio falso.
 - **Provas** (bancos novos): vitest 533/533, tsc limpo, lint 0 erros, build ok, Playwright 43/43.
+
+## Correções pós-re-QA
+
+- **M1a (duplicata após timeout):** `enviarPeloResend` envia o cabeçalho `Idempotency-Key: aviso-<id>` (estável entre retentativas e reserva expirada; limite de 256 caracteres). Todo e-mail de aviso (inclui convite e lembrete) passa por `processarAviso`; o código de acesso do login (`entrar/acoes.ts`) não tem chave estável, então segue sem o cabeçalho.
+- **M1b (teto de transitórias):** migração aditiva `20261219100000_aviso_transitorias` (`Aviso.transitorias INTEGER NOT NULL DEFAULT 0`). Cada falha transitória soma 1; a 10ª (`MAX_TRANSITORIAS_POR_AVISO`) deixa de devolver a tentativa e passa a consumi-la.
+- **M2 (throttle na requisição web):** o envio por `ids` usa `semEsperaThrottle`; se o controle de ritmo exigir espera, lança `ErroThrottleOcupado`, o aviso volta a pendente (reserva desfeita, tentativa devolvida, sem contar como falha) e a rodada para; o cron envia depois. O cron continua com throttle. `RESEND_ENVIOS_POR_SEGUNDO` (padrão 2) documentado em `.env.example`.
+- **Baixo:** o UPDATE que desfaz a reserva só age se `reservadoEm` ainda é o valor gravado pela própria reserva (`RETURNING "reservadoEm"`).
+- **Flake corrigido (convites):** em `reenviarConvite`, a checagem "em envio" agora vem antes da "já enviado"; na ordem anterior, um envio que terminasse entre as duas consultas passava por ambas e o convite saía em duplicata (teste «cliques simultâneos» falhava ~1 em 3).
+- **Testes** (`tests/avisos-lotes.db.test.ts`, fetch simulado, sem aumentar timeouts): Idempotency-Key igual nas retentativas; 10ª transitória consome tentativa; envio imediato não espera e deixa pendente sem gastar tentativa; desfazer não limpa reserva alheia.
+- **Prova em banco novo:** vitest 537/537, `tsc` limpo, `npm run lint` 0 erros (33 avisos antigos), `npm run build` ok, Playwright 43/43 em banco `_teste` novo.
