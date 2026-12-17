@@ -12,3 +12,8 @@ B1 evidência única por lote visível a Gestor parcial; B2 corte de varredura; 
 
 ## Encaminhamento
 M1: backfill também na rotina diária. M2: backfill tolerante (só converte correção com alvo existente; senão trata como original). M3: Gestor da unidade da pessoa avalia só as suas pessoas na turma (conforme a regra apresentada ao Eric).
+
+## Re-QA e publicação
+Re-QA (leitura de código): M1, M2, M3 e B1 corretos, sem vazamento; sem Alto/Médio. O re-QA não conseguiu rodar testes de banco; rodei eu: migrate deploy em banco novo + vitest 714/714.
+Baixos abertos: código de ação de pessoas de outra unidade visível; metadados da turma visíveis ao Gestor de outra unidade; conversão preguiçosa pode dar timeout com volume (monitorar); Gestor de outra unidade sem sino/resumo próprio.
+Publicado: commit 651823c, deploy dpl_4ApTBGPjhsD4ygQLnQrLpDYRkk1v READY.
