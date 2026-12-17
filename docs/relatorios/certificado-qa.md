@@ -16,3 +16,7 @@ Aviso de truncamento; nome muito longo a 20 pt; lote serializado por empresa; do
 - Segunda via cancela a anterior automaticamente? (pergunta aberta)
 - Rate-limit da validação pública (WAF Vercel) — risco baixo.
 - Anexo 4 MB (limite de corpo da Vercel).
+
+## Correções e publicação
+M1–M4 corrigidos (stream limitado + Origin, fonte única nas continuações, campos da NR-1 sem truncar, APP_URL obrigatória em produção, no-store). vitest 784, build OK, Playwright 63, npm audit 0.
+Publicado: commit bd1e5fc, deploy dpl_AaCwzhPZjKoLLQnV9qcXsrmNqeLW READY. Pendente: regra da segunda via (Eric), rate-limit público, anexo 4 MB.

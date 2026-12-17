@@ -39,3 +39,15 @@ Alterados: `prisma/schema.prisma`, `package.json`/lock (pdf-lib, @pdf-lib/fontki
 
 ## Como validar
 `DATABASE_URL=<banco _teste> npx prisma migrate deploy`; `env -u DATABASE_URL DATABASE_URL_TESTE=<url> CPF_CHAVE=<fictícia> npx vitest run`; `env -u DATABASE_URL CI=1 DATABASE_URL_E2E=<url migrado> npx playwright test --trace off`. Em ambiente com R2 configurado: abrir uma turma NR com presentes (demo: turmas "qualificadas"), "Emitir os N certificados pendentes", baixar o PDF, anexar o escaneado e abrir o QR em `/validar-certificado/<código>`.
+
+## Correções pós-QA
+
+- **M1** Rota `treinamentos/certificados/[id]/assinado` (POST) lê o corpo em stream limitado (4 MB + 64 KB, 413). `lerCorpoLimitado` virou `src/servidor/corpo-limitado.ts` e a rota da logo passou a importá-lo. Teste `tests/certificado-anexo-rota.test.ts` (50 MB sem Content-Length: corte antes de 6 MB).
+- **Baixo (Origin)** A mesma rota recusa `Origin` de outro site (403); teste incluso.
+- **M2** Folhas de continuação quebram e desenham com a mesma fonte/tamanho. A quebra de palavras gigantes agora usa busca binária (antes era quadrática e travava com parágrafo de milhares de caracteres). Teste com parágrafo sem quebras: xMax dentro da página (pdftotext -bbox).
+- **M3** Nada exigido pela NR-1 é cortado em silêncio: nome do trabalhador, local, instrutor e qualificação, responsável técnico e sua qualificação encolhem a fonte até um mínimo (6 a 9 pt) e, se ainda não couberem, saem COMPLETOS nas folhas de continuação, com o aviso "Dados completos nas folhas seguintes." na primeira folha. Nome da empresa também encolhe. Teste com 500 caracteres em cada campo.
+- **M4** `enderecoBase()` lança erro claro em produção sem `APP_URL`; em dev/teste mantém o fallback. A chamada ficou dentro do `executarEVoltar`, então o erro aparece como mensagem na tela.
+- **Baixo (cache)** `next.config.ts` manda `Cache-Control: no-store, max-age=0` em `/validar-certificado/*` (conferido com curl no build de produção); a página já era dinâmica (`connection()`).
+- **Não feito:** registrar o download na mesma transação (a URL assinada é gerada fora do banco; não há ganho simples). Regra da segunda via não alterada.
+
+Provas: tsc limpo; lint 0 erros (33 avisos antigos); vitest 61 arquivos / 784 testes; build ok; Playwright 63/63; `npm audit --omit=dev` 0 vulnerabilidades. Função que carrega as fontes (rota do PDF): 386 arquivos rastreados, ~58 MB descompactado, dos quais as fontes somam 0,3 MB.
