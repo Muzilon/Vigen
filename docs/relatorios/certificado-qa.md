@@ -20,3 +20,5 @@ Aviso de truncamento; nome muito longo a 20 pt; lote serializado por empresa; do
 ## Correções e publicação
 M1–M4 corrigidos (stream limitado + Origin, fonte única nas continuações, campos da NR-1 sem truncar, APP_URL obrigatória em produção, no-store). vitest 784, build OK, Playwright 63, npm audit 0.
 Publicado: commit bd1e5fc, deploy dpl_AaCwzhPZjKoLLQnV9qcXsrmNqeLW READY. Pendente: regra da segunda via (Eric), rate-limit público, anexo 4 MB.
+
+Segunda via cancela a anterior (decisão do Eric): commit 9155e37, deploy dpl_968KLDUk3krT51vEdPDgrmHfvXpS READY. Gatilho de restrição adiado garante 1 vigente por pessoa/turma; migração 20261230090000 idempotente. vitest 789, Playwright 63.
