@@ -49,3 +49,16 @@ Feitas no repositório vigen-novo (sem commit). Prova: tsc limpo, lint 0 erros, 
 - B4: inclusão do logo em `montarXlsx` em try/catch; segue só com o nome. Teste.
 - B5: versão ausente, vazia ou não inteira vira "Versão ausente ou inválida..." na rota, nas actions (`versaoDe`) e no serviço (NaN). Teste.
 - Não tratado: B3 (falso positivo de "<svg") e reprocessar logo com sharp (decisão do Eric).
+
+## Limpeza de metadados do logo (sharp)
+
+Feita em vigen-novo (sem commit). Decisão do Eric: remover EXIF/GPS/ICC/texto do logo enviado.
+
+- `src/servidor/identidade-imagem.ts` (novo, só servidor): `limparLogo(bytes, tipo)` decodifica e reencoda com `sharp` (PNG para PNG, JPEG para JPEG qualidade 90), sem `withMetadata` (nada de EXIF/GPS/ICC/tEXt sai), com `.rotate()` antes (aplica a orientação EXIF), maior lado limitado a 1200 px sem ampliar, `limitInputPixels` = 12 MP (a decodificação real recusa cabeçalho que mente sobre as dimensões), `failOn: "error"`. Falha ao decodificar = "Não foi possível ler a imagem do logo: o arquivo está corrompido..." (resolve B4 no envio). Saída acima de 1 MB é recusada com mensagem clara (o CHECK do banco continua valendo).
+- `trocarLogo` valida pelos bytes (`validarLogo`, como antes) e grava no armazenamento os bytes LIMPOS; o tipo (Content-Type) vem do formato de saída; tamanho, largura e altura no banco e no histórico são os da imagem reencodada.
+- B3: removida a checagem `includes("<svg")` nos primeiros 512 bytes (falso positivo em binário); o bloqueio de SVG por início do arquivo (`<svg`, `<?xml`, `<!doctype`) permanece, e qualquer outro formato cai em "Formato não aceito" pela assinatura.
+- Rota `logo/route.ts`: `export const runtime = "nodejs"`.
+- `sharp` declarado em `package.json` (`^0.35.6`; era só transitiva do Next, 0.35.5). `npm audit --omit=dev`: 0 vulnerabilidades. O Next já externaliza `sharp` por padrão: `next.config.ts` não precisou de `serverExternalPackages`. Build local ok e o rastreamento (`.nft.json`) da rota inclui `sharp-linux-x64` e o `.node` correspondente; o `package-lock.json` traz os binários `@img/sharp-linux-x64` e libvips, então a Vercel (Linux x64) instala o binário certo. Não testei o deploy real na Vercel.
+- Testes: `tests/identidade-imagem.test.ts` (7: JPEG com EXIF/GPS sai sem EXIF, rotação EXIF aplicada, PNG com tEXt sai sem, redução a 1200 px sem ampliar, corrompido PNG e JPEG recusados, 4000x4000 recusado por pixels, cabeçalho mentiroso recusado) e um teste de banco (arquivo guardado sem metadados, dimensões/tamanho reais, corrompido recusado sem arquivo órfão). Fixtures reais em `tests/apoio/logos.ts` (`pngReal`, `jpegReal`); testes de banco e o e2e passaram a usar imagens reais, pois o serviço agora decodifica.
+- Provas: `tsc` limpo; `npm run lint` 0 erros; vitest completo 57 arquivos, 751 testes passando (banco novo, depois apagado); `npm audit --omit=dev` 0; `npm run build` ok; Playwright `identidade-visual` + `mobile` 4/4 (banco e2e novo, depois apagado). Bancos criados (`exif_teste`, `exif_e2e_teste`) apagados.
+- Atenção: logos já enviados antes desta mudança continuam com os metadados originais; para limpá-los, reenviar o logo. PNG animado vira só o primeiro quadro; PNG/JPEG com perfil ICC é convertido para sRGB (as cores podem mudar levemente em imagens de gamut amplo/CMYK).
