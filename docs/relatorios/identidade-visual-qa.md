@@ -12,3 +12,7 @@ OK: isolamento por prefixo `empresas/<id>/` (sem traversal, CHECK no banco), nom
 B1 URL assinada sem ResponseContentType/Disposition; B2 arquivo órfão em conflito de versão; B3 falso positivo de "<svg"; B4 imagem corrompida pode quebrar o Excel (falta try/catch); B5 versão ausente vira 0.
 
 Decisão pendente do Eric: reprocessar a logo (remover EXIF) com sharp.
+
+## Correções e publicação
+M1, M2, M3, B1, B2, B4, B5 corrigidos; vitest 743/743, build, Playwright (inclui 390 px). B3 e reprocessamento EXIF pendentes.
+Publicado: commit 3375b32, deploy dpl_HWLGbh5M1vaQJLH75mqoJhVTbz1y READY. R2 real ainda não testado.

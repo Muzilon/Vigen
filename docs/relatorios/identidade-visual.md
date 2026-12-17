@@ -36,3 +36,16 @@ Alterados: `prisma/schema.prisma`, `src/servidor/navegacao.ts`, `.env.example`, 
 - Logo não é reprocessado (o `sharp` só existe como dependência transitiva do Next, não declarada): é validado, não recomprimido, e metadados EXIF/texto do arquivo são mantidos. Se o Eric quiser, adicionar `sharp` como dependência para reencodar e remover metadados.
 - Quirk já existente do app (não corrigido): a mensagem de erro fica em cookie por 5 s e pode reaparecer após uma ação seguinte bem-sucedida (o e2e filtra pelo texto).
 - Próximos passos: módulos escolherem exportar em Excel via `montarXlsx`; certificado PDF usando `identidadeDaEmpresa`; empacotar as fontes OFL (arquivos .ttf) quando o PDF for gerado.
+
+## Correções pós-QA
+
+Feitas no repositório vigen-novo (sem commit). Prova: tsc limpo, lint 0 erros, vitest 743/743 em banco novo, build ok, Playwright (identidade-visual + mobile, incluindo `/configuracoes/identidade` a 390 px e 390/768/1440 sem rolagem horizontal).
+
+- M1: `logo/route.ts` lê `req.body` em stream com contador e cancela acima de 1 MB + 64 KB (413), com ou sem Content-Length. Teste `tests/identidade-logo-rota.test.ts` (corpo de 50 MB sem Content-Length: 413 e menos de 5 MB lidos).
+- M2: `armazenamento.ts` loga `diagnosticoSeguro(e)`: só nome, Code e `$metadata.httpStatusCode` (valores validados por regex; nunca mensagem, endpoint, bucket, chave). Mensagem ao usuário continua genérica. Teste unitário.
+- M3: página sem estilos inline, com `identidade.module.css` (tokens de globals.css, grade `minmax(0,1fr)`, quebra de linha). Só as 3 variáveis de cor da prévia (`--previa-principal/-apoio/-texto`) ficam inline.
+- B1: URL assinada com `ResponseContentType` do tipo salvo do logo e `ResponseContentDisposition: inline` (parâmetro `tipo` novo em `urlTemporaria`).
+- B2: `trocarLogo` confere a versão atual antes de gravar no R2 (conflito não cria arquivo; a transação confere de novo).
+- B4: inclusão do logo em `montarXlsx` em try/catch; segue só com o nome. Teste.
+- B5: versão ausente, vazia ou não inteira vira "Versão ausente ou inválida..." na rota, nas actions (`versaoDe`) e no serviço (NaN). Teste.
+- Não tratado: B3 (falso positivo de "<svg") e reprocessar logo com sharp (decisão do Eric).
