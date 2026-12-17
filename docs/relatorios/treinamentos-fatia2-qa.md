@@ -17,3 +17,10 @@ Aprovados: isolamento (documentoId com FK composta, ciência só da própria emp
 ## Decisões do Eric
 1. Enxurrada de e-mail ao Gestor (1 por pessoa×treinamento): resumo diário agregado ou só sino.
 2. Janela de vencido de 30 dias.
+
+## Correções e publicação
+Decisão do Eric: resumo ao Gestor a cada 3 dias (só contagens, sem nomes). Exceção minha: treinamento crítico vencido (INAPTA) vai na hora ao sino do Gestor.
+M1, B2, B4 corrigidos. B5 (Demo) sem padrão existente — pendente de decisão.
+Migração extra 20261225090000_treinamentos_resumo (ADD VALUE IF NOT EXISTS).
+Provas: tsc limpo, lint 0 erros, vitest 689/689, build OK, Playwright 58.
+Publicado: commit dfa1f60, deploy dpl_6RyLCZB46ikQco5Lq2YwcXaCAuWS READY.
