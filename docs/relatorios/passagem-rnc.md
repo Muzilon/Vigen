@@ -15,6 +15,7 @@ Push na `main` publica na Vercel (projeto `prj_sqGpWrUHmrGUKWpoALSc5jqnt9mj`, te
 | Pacote 3: listas e busca, teto de 100 linhas | `bda22a7` |
 | Pacote 4: título da RNC, Sistema, barra inferior no celular | `299f067` |
 | Correções da conferência (toast, erro por campo, menu, aviso ao tratador anterior, remoção do gatilho do título, código morto) | `cf29ea8` |
+| Aviso de troca de tratador só informativo, sem link, para quem perdeu o acesso | `91e11f9` |
 
 Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100000_aviso_detalhe`, `20261231110000_rnc_titulo`, `20261231120000_rnc_remove_gatilho_titulo` (CHECK de título mantido, gatilho removido).
 
@@ -23,7 +24,8 @@ Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100
 - Plano de Ação é a casa única das ações; `/rnc/acoes` redireciona. Aba padrão "Minhas ações".
 - Título da RNC obrigatório, até 120 caracteres; "Tipo" virou "Sistema"; anexo de evidência fica para um pacote futuro de anexos.
 - Barra inferior no celular: Início, RNCs, Nova, Ações, Mais.
-- Título fora do e-mail em RNC restrita/confidencial. Tratador anterior em RNC confidencial recebe aviso só com código e link.
+- Título fora do e-mail em RNC restrita/confidencial. Tratador anterior em RNC confidencial recebe aviso só com código (ver a regra abaixo sobre o link).
+- Aviso de troca de tratador para quem perdeu o acesso (RNC confidencial): só informativo, SEM link, só código (sino, /avisos, Início e e-mail). Quem ainda vê mantém o link. Decisão do Eric de 18/12.
 - "1 ano" = 365 dias; coluna Descrição no CSV.
 - Texto digitado nunca vai para cookie nem URL (`useActionState` + `comEstado`).
 - Telas iguais às dos outros módulos; o código vence o mockup.
@@ -33,8 +35,8 @@ Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100
 390 px (barra inferior, folha "Mais", cartões, toast), barra fixa de Emitir, fallback sem `:has()`, Início, aba Eficácia, tela de empresa do login. O Eric conferiu o pacote 1 em 1440 e 500 px.
 
 ## 4. Pendências abertas
-- Confirmar com o Eric: o aviso de troca de tratador leva a 404 no clique para quem perdeu a visibilidade. Manter ou tornar só informativo?
-- Sem teste da página `/avisos` para esse aviso.
+- Sem teste de interface para o ramo sem link no Início e em `/avisos` (a lógica tem teste db).
+- Baixo: `abrirAviso` não mostra mensagem a quem perdeu o acesso (só marca lido); `marcarAvisoLido` sem `revalidatePath` (confirmar contador no navegador).
 - Validação do Eric nas telas de Treinamentos em produção; anonimização de Pessoa (LGPD); Resend `avisos.vigen.com.br`; B5 marcador Demo; ICP-Brasil; rate limit na validação do certificado; revisão geral de UI/UX; Deployment Retention e Spend Management na Vercel; registrar entregas em `docs/06-desenho-modulos.md`.
 - Testes de Treinamentos falham entre 00:00 e 03:00 UTC (suspeita de fuso UTC vs São Paulo).
 - Não existe `npm run test:isolamento`; o isolamento entre empresas está nos testes db.
