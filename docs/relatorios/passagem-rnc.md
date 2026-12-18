@@ -1,0 +1,53 @@
+# Passagem: módulo RNC e Plano de Ação (para sessão nova)
+
+Leia junto com `CLAUDE.md` e `AGENTS.md`. Responder sempre em português.
+
+## 1. Estado no ar (repo `Muzilon/Vigen-novo`, branch `main`)
+Push na `main` publica na Vercel (projeto `prj_sqGpWrUHmrGUKWpoALSc5jqnt9mj`, team `team_3vAL3pwrkmsdcMUf9XtZ6MWs`) e roda `prisma migrate deploy` no Neon de produção.
+
+| Entrega | Commit |
+|---|---|
+| A: quadro "Próximo passo" | `60bd933` |
+| B: análise crítica, editar causa raiz, contador do menu | `0696a85` |
+| C: toasts por chave `?ok=`, estado de formulário sem cookie | `7c62f27` |
+| D: Resumo, "Mais ações", trocar tratador (Gestor do SGI e Qualidade) | `ce51ced` |
+| Pacote 2: tela única da ação, aviso de troca de tratador | `2b2d0aa` |
+| Pacote 3: listas e busca, teto de 100 linhas | `bda22a7` |
+| Pacote 4: título da RNC, Sistema, barra inferior no celular | `299f067` |
+| Correções da conferência (toast, erro por campo, menu, aviso ao tratador anterior, remoção do gatilho do título, código morto) | `cf29ea8` |
+
+Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100000_aviso_detalhe`, `20261231110000_rnc_titulo`, `20261231120000_rnc_remove_gatilho_titulo` (CHECK de título mantido, gatilho removido).
+
+## 2. Decisões do Eric que valem daqui em diante
+- Trocar tratador: Gestor do SGI e Qualidade, em qualquer etapa aberta.
+- Plano de Ação é a casa única das ações; `/rnc/acoes` redireciona. Aba padrão "Minhas ações".
+- Título da RNC obrigatório, até 120 caracteres; "Tipo" virou "Sistema"; anexo de evidência fica para um pacote futuro de anexos.
+- Barra inferior no celular: Início, RNCs, Nova, Ações, Mais.
+- Título fora do e-mail em RNC restrita/confidencial. Tratador anterior em RNC confidencial recebe aviso só com código e link.
+- "1 ano" = 365 dias; coluna Descrição no CSV.
+- Texto digitado nunca vai para cookie nem URL (`useActionState` + `comEstado`).
+- Telas iguais às dos outros módulos; o código vence o mockup.
+- Nada de dado, nome ou logo reais da Monto: só nomes fictícios.
+
+## 3. Sem verificação em navegador
+390 px (barra inferior, folha "Mais", cartões, toast), barra fixa de Emitir, fallback sem `:has()`, Início, aba Eficácia, tela de empresa do login. O Eric conferiu o pacote 1 em 1440 e 500 px.
+
+## 4. Pendências abertas
+- Confirmar com o Eric: o aviso de troca de tratador leva a 404 no clique para quem perdeu a visibilidade. Manter ou tornar só informativo?
+- Sem teste da página `/avisos` para esse aviso.
+- Validação do Eric nas telas de Treinamentos em produção; anonimização de Pessoa (LGPD); Resend `avisos.vigen.com.br`; B5 marcador Demo; ICP-Brasil; rate limit na validação do certificado; revisão geral de UI/UX; Deployment Retention e Spend Management na Vercel; registrar entregas em `docs/06-desenho-modulos.md`.
+- Testes de Treinamentos falham entre 00:00 e 03:00 UTC (suspeita de fuso UTC vs São Paulo).
+- Não existe `npm run test:isolamento`; o isolamento entre empresas está nos testes db.
+
+## 5. Onde estão os relatórios
+`docs/relatorios/`: `rnc-usabilidade-plano.md`, `rnc-pacote2-plano.md` e `-relatorio.md`, `rnc-pacote3-plano.md`, `rnc-pacote4-plano.md` e `-relatorio.md`. Prints em `docs/mockups/rnc-usabilidade/`.
+
+## 6. Processo de trabalho
+1. Planejar; delegar a um subagente (`model: sonnet`) a implementação, um por tarefa.
+2. `agente-qa-revisao` revisa e devolve texto (não escreve arquivos).
+3. Alto/Médio volta ao agente; só publica sem Alto nem Médio aberto.
+4. Commit com o trailer da sessão; push na `main`; conferir deploy READY e `get_runtime_errors`.
+5. Docs: `git add -A docs && git commit && git push origin claude/youthful-dirac-su9dh8`.
+
+## 7. Segurança
+Nunca pedir nem repetir segredos (Neon, RESEND_API_KEY, AUTH_SEGREDO, CRON_*, CPF_CHAVE, R2_*). Nunca `migrate dev` nem reset em produção. Nunca usar `git stash pop/drop`: `stash@{0}` deve permanecer. Perguntar antes de ações externas ou irreversíveis.
