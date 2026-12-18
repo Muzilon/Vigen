@@ -19,6 +19,7 @@ Push na `main` publica na Vercel (projeto `prj_sqGpWrUHmrGUKWpoALSc5jqnt9mj`, te
 | Lista de RNC: nota em 1 linha a partir de 1440 px (e2e do CI: linha ≤ 80 px) | `06f52df` |
 | Conferência no navegador 2: barra inferior em todas as telas logadas no celular, validade dos avisos, /avisos agrupada com filtro, sino atualiza ao abrir, próximo passo da eficácia ("Aguarde"/"Remarcar"), "Ver todas" no Plano vazio, filtros e busca da lista RNC no celular | `da4cbbf` |
 | e2e de Treinamentos: espera a gravação antes de navegar (falha intermitente do CI) | `ee35aaf` |
+| Avisos "Ação vencida" (até 30 dias, teto 200/execução) e resumo de vencidas há mais de 30 dias; migração `20261231130000_aviso_acao_atrasada` | `ac875e6` |
 
 Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100000_aviso_detalhe`, `20261231110000_rnc_titulo`, `20261231120000_rnc_remove_gatilho_titulo` (CHECK de título mantido, gatilho removido).
 
@@ -34,11 +35,14 @@ Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100
 - Telas iguais às dos outros módulos; o código vence o mockup.
 - Nada de dado, nome ou logo reais da Monto: só nomes fictícios.
 
+- Aviso "Ação vencida" (decisão do Eric 18/12): tipo interno `ACAO_ATRASADA` (não confundir com `ACAO_VENCIDA` = "Ação vence hoje"), só sino, para o responsável, ações vencidas há até 30 dias; deixa de valer ao concluir, cancelar ou reprogramar para hoje/futuro. Acima de 30 dias: um resumo por responsável (`ACOES_VENCIDAS_RESUMO`, entidade Usuario), X calculado ao exibir, vale com X>0 e sendo o mais recente, volta como Novo a cada 30 dias enquanto X>0. Teto de 200 avisos e 15 s por execução do cron (constantes em `avisos.ts`).
+
 ## 3. Sem verificação em navegador
 390 px (barra inferior, folha "Mais", cartões, toast), barra fixa de Emitir, fallback sem `:has()`, Início, aba Eficácia, tela de empresa do login. O Eric conferiu o pacote 1 em 1440 e 500 px.
 
 ## 4. Pendências abertas
 - Regras de validade dos avisos (`src/servidor/aviso-vigencia.ts`) foram CONFIRMADAS pelo Eric em 18/12 (e o botão "Avaliar" sai do quadro Próximo passo antes da data da eficácia): ação atribuída/cobrada deixa de valer ao concluir/cancelar; "Ação vence hoje" e "Prazo se aproximando" deixam de valer após o prazo; avisos de eficácia só em Aguardando eficácia. O aviso nunca é apagado, só aparece como lido.
+- Baixo (QA): texto do resumo no sino fica "Resumo de ações vencidas — Você tem X…" (redundante); faltam testes de reabertura de ação atrasada e de pressão dos 15 s do cron.
 - Contador do sino roda em toda página logada, com teto de 500 não lidos (os mais recentes).
 - Barra inferior mobile: `aria-label` mudou para "Navegação principal"; layouts a 390/500 px ainda não vistos no navegador pelo Eric.
 - Sem teste de interface para o ramo sem link no Início e em `/avisos` (a lógica tem teste db).
