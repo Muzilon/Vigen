@@ -38,7 +38,7 @@ Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100
 390 px (barra inferior, folha "Mais", cartões, toast), barra fixa de Emitir, fallback sem `:has()`, Início, aba Eficácia, tela de empresa do login. O Eric conferiu o pacote 1 em 1440 e 500 px.
 
 ## 4. Pendências abertas
-- Regras de validade dos avisos (`src/servidor/aviso-vigencia.ts`) são leitura do agente, NÃO confirmadas pelo Eric: ação atribuída/cobrada deixa de valer ao concluir/cancelar; "Ação vence hoje" e "Prazo se aproximando" deixam de valer após o prazo; avisos de eficácia só em Aguardando eficácia. O aviso nunca é apagado, só aparece como lido. Perguntar ao Eric.
+- Regras de validade dos avisos (`src/servidor/aviso-vigencia.ts`) foram CONFIRMADAS pelo Eric em 18/12 (e o botão "Avaliar" sai do quadro Próximo passo antes da data da eficácia): ação atribuída/cobrada deixa de valer ao concluir/cancelar; "Ação vence hoje" e "Prazo se aproximando" deixam de valer após o prazo; avisos de eficácia só em Aguardando eficácia. O aviso nunca é apagado, só aparece como lido.
 - Contador do sino roda em toda página logada, com teto de 500 não lidos (os mais recentes).
 - Barra inferior mobile: `aria-label` mudou para "Navegação principal"; layouts a 390/500 px ainda não vistos no navegador pelo Eric.
 - Sem teste de interface para o ramo sem link no Início e em `/avisos` (a lógica tem teste db).
