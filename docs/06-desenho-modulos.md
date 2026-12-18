@@ -488,6 +488,9 @@ Com o motor de aprovação (commit anterior) e este módulo, o **P1 está comple
   (9 casos: gating, permissão/responsável, período inválido/futuro, correção, trigger, automático do plano de ação conferido com os itens
   reais, automático de RNC, alerta idempotente, isolamento, listas e dashboard).
 
+
+**Correções pós-QA (fatia 1):** lista e CSV sem corte silencioso (tela 500 com aviso "mostrando N de M"; exportação até 20.000, com linha final e `truncada` no Histórico se bater no teto); filtro de situação sobre o conjunto completo; alerta de falta de lançamento cai para os Gestores do escopo quando o responsável está inativo ou sem acesso; data/hora do detalhe no fuso da empresa. Relatório: `docs/relatorios/indicadores-fatia1.md`.
+
 ## P7 — Treinamentos e competências entregue (2026-09-26) — P7 completo
 
 - **Schema** (migração `20260927500000_treinamentos`): `Treinamento` (nome único, `TipoTreinamento` INTEGRACAO/NR/RECICLAGEM/TECNICO/OUTRO,
@@ -560,6 +563,17 @@ Com o motor de aprovação (commit anterior) e este módulo, o **P1 está comple
 - **Testes**: `npm run test:treinamentos` (12 casos: + alertas escalados, função, conscientização).
 
 ---
+
+## Fluxo do Mapa de Processos — fatia 1 (feriados e dias úteis) entregue (2026-10-03)
+
+Primeira fatia do novo fluxo do Mapa de Processos (especificações em `docs/tarefas/04-regra-comum-atividades.md` e `05-mapa-de-processos-fluxo.md`; fluxo validado pelo Eric em 03/10/2026).
+
+- **Dados:** `FeriadoEmpresa` (empresa, data civil única por empresa, descrição, ativo, `versao`), migração aditiva `20261003000000_feriado_empresa`. **Ainda não aplicada no banco de produção:** exige `prisma migrate deploy` pelo Eric.
+- **Regras:** `somarDiasUteis`, `diasUteisEntre` e `ehDiaUtil` em `src/lib/datas.ts` (datas civis, sem feriados valem só sábado e domingo; feriado cadastrado depois não recalcula prazo já gravado); serviço em `src/lib/feriados/servico.ts` (permissão `ADMIN_CONFIG`, trava otimista por `versao`, recadastrar data inativa reativa a linha).
+- **Tela:** aba «Feriados» em Configurações (cadastro, edição, inativação, reativação e aviso quando o ano corrente não tem feriado).
+- **Testes:** `tests/dias-uteis.test.ts` (16), `npm run test:feriados` (9 casos) e +1 caso em `npm run test:isolamento` (12 casos); vitest completo com 247 testes.
+- **Revisões:** `agente-qa-revisao` aprovou com ressalvas as duas partes (relatórios em `docs/relatorios/2026-10-03-fatia1a-feriados-dias-uteis.md` e `2026-10-03-fatia1b-tela-feriados.md`). Pontos aceitos de propósito: reativar feriado reaproveita o cadastro da mesma data (um `reativarFeriado(id, versao)` no serviço fica como melhoria para a fatia 2) e não há mensagem escrita de sucesso ao inativar/reativar.
+- **Não verificado no navegador pelo Eric:** o fluxo completo da tela (a verificação foi feita por agente, em ambiente local).
 
 ## TODOS OS PACOTES P1-P7 ENTREGUES
 
