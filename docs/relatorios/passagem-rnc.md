@@ -16,6 +16,9 @@ Push na `main` publica na Vercel (projeto `prj_sqGpWrUHmrGUKWpoALSc5jqnt9mj`, te
 | Pacote 4: título da RNC, Sistema, barra inferior no celular | `299f067` |
 | Correções da conferência (toast, erro por campo, menu, aviso ao tratador anterior, remoção do gatilho do título, código morto) | `cf29ea8` |
 | Aviso de troca de tratador só informativo, sem link, para quem perdeu o acesso | `91e11f9` |
+| Lista de RNC: nota em 1 linha a partir de 1440 px (e2e do CI: linha ≤ 80 px) | `06f52df` |
+| Conferência no navegador 2: barra inferior em todas as telas logadas no celular, validade dos avisos, /avisos agrupada com filtro, sino atualiza ao abrir, próximo passo da eficácia ("Aguarde"/"Remarcar"), "Ver todas" no Plano vazio, filtros e busca da lista RNC no celular | `da4cbbf` |
+| e2e de Treinamentos: espera a gravação antes de navegar (falha intermitente do CI) | `ee35aaf` |
 
 Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100000_aviso_detalhe`, `20261231110000_rnc_titulo`, `20261231120000_rnc_remove_gatilho_titulo` (CHECK de título mantido, gatilho removido).
 
@@ -35,6 +38,9 @@ Migrações da rodada: `20261231090000_aviso_tratador_substituido`, `20261231100
 390 px (barra inferior, folha "Mais", cartões, toast), barra fixa de Emitir, fallback sem `:has()`, Início, aba Eficácia, tela de empresa do login. O Eric conferiu o pacote 1 em 1440 e 500 px.
 
 ## 4. Pendências abertas
+- Regras de validade dos avisos (`src/servidor/aviso-vigencia.ts`) são leitura do agente, NÃO confirmadas pelo Eric: ação atribuída/cobrada deixa de valer ao concluir/cancelar; "Ação vence hoje" e "Prazo se aproximando" deixam de valer após o prazo; avisos de eficácia só em Aguardando eficácia. O aviso nunca é apagado, só aparece como lido. Perguntar ao Eric.
+- Contador do sino roda em toda página logada, com teto de 500 não lidos (os mais recentes).
+- Barra inferior mobile: `aria-label` mudou para "Navegação principal"; layouts a 390/500 px ainda não vistos no navegador pelo Eric.
 - Sem teste de interface para o ramo sem link no Início e em `/avisos` (a lógica tem teste db).
 - Baixo: `abrirAviso` não mostra mensagem a quem perdeu o acesso (só marca lido); `marcarAvisoLido` sem `revalidatePath` (confirmar contador no navegador).
 - Validação do Eric nas telas de Treinamentos em produção; anonimização de Pessoa (LGPD); Resend `avisos.vigen.com.br`; B5 marcador Demo; ICP-Brasil; rate limit na validação do certificado; revisão geral de UI/UX; Deployment Retention e Spend Management na Vercel; registrar entregas em `docs/06-desenho-modulos.md`.
